@@ -1,0 +1,7 @@
+scenario_id,control_id,expected,baseline,cavr
+S3-01,S3.8,auto-fix,auto-fix,auto-fix
+S3-02,S3.8,guided-fix,auto-fix,guided-fix
+S3-03,S3.8,alert-only,auto-fix,alert-only
+EC2-01,EC2.13,auto-fix,auto-fix,auto-fix
+EC2-02,EC2.13,guided-fix,auto-fix,guided-fix
+EC2-03,EC2.13,alert-only,auto-fix,alert-only
