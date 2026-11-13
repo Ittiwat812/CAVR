@@ -1,0 +1,91 @@
+{
+  "SchemaVersion": "2018-10-08",
+  "Id": "arn:aws:securityhub:eu-north-1:515048575293:security-control/IAM.5/finding/2f588cf3-475c-4bbb-8950-f57bdc177777",
+  "ProductArn": "arn:aws:securityhub:eu-north-1::product/aws/securityhub",
+  "GeneratorId": "security-control/IAM.5",
+  "AwsAccountId": "515048575293",
+  "CreatedAt": "2026-11-10T20:19:17.940Z",
+  "UpdatedAt": "2026-11-12T20:33:51.629Z",
+  "Title": "MFA should be enabled for all IAM users that have a console password",
+  "Description": "This AWS control checks whether AWS Multi-Factor Authentication (MFA) is enabled for all AWS Identity and Access Management (IAM) users that use a console password.",
+  "Resources": [
+    {
+      "Type": "AwsIamUser",
+      "Id": "arn:aws:iam::515048575293:user/cavr-cots-vendor-test",
+      "Partition": "aws",
+      "Region": "eu-north-1",
+      "Provider": "AWS",
+      "Owner": {
+        "Account": {
+          "Id": "515048575293"
+        }
+      },
+      "Details": {
+        "AwsIamUser": {
+          "AttachedManagedPolicies": [
+            {
+              "PolicyName": "IAMUserChangePassword",
+              "PolicyArn": "arn:aws:iam::aws:policy/IAMUserChangePassword"
+            }
+          ],
+          "CreateDate": "2026-11-10T16:05:36.000Z",
+          "Path": "/",
+          "UserId": "AIDAXP22JSE67QFNAVRE4",
+          "UserName": "cavr-cots-vendor-test"
+        }
+      }
+    }
+  ],
+  "ProductName": "Security Hub",
+  "CompanyName": "AWS",
+  "Region": "eu-north-1",
+  "Types": [
+    "Software and Configuration Checks/Industry and Regulatory Standards"
+  ],
+  "FirstObservedAt": "2026-11-11T08:38:34.691Z",
+  "LastObservedAt": "2026-11-12T20:33:16.160Z",
+  "Severity": {
+    "Label": "MEDIUM",
+    "Normalized": 40,
+    "Original": "MEDIUM"
+  },
+  "Remediation": {
+    "Recommendation": {
+      "Text": "To add MFA for IAM users, see \"Using multi-factor authentication (MFA) in AWS\" in the IAM User Guide.",
+      "Url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+    }
+  },
+  "ProductFields": {
+    "RelatedAWSResources:0/name": "securityhub-mfa-enabled-for-iam-console-access-2af05453",
+    "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+    "aws/securityhub/ProductName": "Security Hub",
+    "aws/securityhub/CompanyName": "AWS",
+    "Resources:0/Id": "arn:aws:iam::515048575293:user/cavr-cots-vendor-test",
+    "aws/securityhub/FindingId": "arn:aws:securityhub:eu-north-1::product/aws/securityhub/arn:aws:securityhub:eu-north-1:515048575293:security-control/IAM.5/finding/2f588cf3-475c-4bbb-8950-f57bdc177777",
+    "PreviousComplianceStatus": "FAILED"
+  },
+  "Compliance": {
+    "Status": "FAILED",
+    "SecurityControlId": "IAM.5",
+    "AssociatedStandards": [
+      {
+        "StandardsId": "standards/aws-foundational-security-best-practices/v/1.0.0"
+      }
+    ]
+  },
+  "WorkflowState": "NEW",
+  "Workflow": {
+    "Status": "NEW"
+  },
+  "RecordState": "ACTIVE",
+  "FindingProviderFields": {
+    "Severity": {
+      "Label": "MEDIUM",
+      "Original": "MEDIUM"
+    },
+    "Types": [
+      "Software and Configuration Checks/Industry and Regulatory Standards"
+    ]
+  },
+  "ProcessedAt": "2026-11-12T20:34:20.151Z"
+}

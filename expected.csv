@@ -1,7 +1,0 @@
-scenario_id,expected_decision
-S3-01,auto-fix
-S3-02,guided-fix
-S3-03,alert-only
-EC2-01,auto-fix
-EC2-02,guided-fix
-EC2-03,alert-only

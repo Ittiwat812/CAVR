@@ -1,0 +1,163 @@
+{
+  "SchemaVersion": "2018-10-08",
+  "Id": "arn:aws:securityhub:eu-north-1:515048575293:security-control/RDS.2/finding/8698d03c-2172-435f-9dde-c2071ed037bd",
+  "ProductArn": "arn:aws:securityhub:eu-north-1::product/aws/securityhub",
+  "GeneratorId": "security-control/RDS.2",
+  "AwsAccountId": "515048575293",
+  "CreatedAt": "2026-11-10T23:16:49.069Z",
+  "UpdatedAt": "2026-11-10T23:16:49.069Z",
+  "Title": "RDS DB Instances should prohibit public access, as determined by the PubliclyAccessible configuration",
+  "Description": "This AWS control checks whether RDS instances are publicly accessible by evaluating the publiclyAccessible field in the instance configuration item.",
+  "Resources": [
+    {
+      "Type": "AwsRdsDbInstance",
+      "Id": "arn:aws:rds:eu-north-1:515048575293:db:database-1",
+      "Partition": "aws",
+      "Region": "eu-north-1",
+      "Provider": "AWS",
+      "Owner": {
+        "Account": {
+          "Id": "515048575293"
+        }
+      },
+      "Details": {
+        "AwsRdsDbInstance": {
+          "CACertificateIdentifier": "rds-ca-rsa2048-g1",
+          "DBInstanceIdentifier": "database-1",
+          "DBInstanceClass": "db.t4g.micro",
+          "DbInstancePort": 0,
+          "DbiResourceId": "db-O35Z6YRZQVVUUMRSIUA733C3PM",
+          "DeletionProtection": false,
+          "Endpoint": {
+            "Address": "database-1.c7umikmomybw.eu-north-1.rds.amazonaws.com",
+            "Port": 5432,
+            "HostedZoneId": "Z3MPDEQW7KHUGY"
+          },
+          "Engine": "postgres",
+          "EngineVersion": "18.3",
+          "IAMDatabaseAuthenticationEnabled": false,
+          "InstanceCreateTime": "2026-11-10T23:05:20.626Z",
+          "KmsKeyId": "arn:aws:kms:eu-north-1:515048575293:key/c784e03b-c228-4823-9488-ed9df0f4651c",
+          "PubliclyAccessible": true,
+          "StorageEncrypted": true,
+          "VpcSecurityGroups": [
+            {
+              "VpcSecurityGroupId": "sg-0647f7622bdf6da3c",
+              "Status": "active"
+            }
+          ],
+          "MultiAz": false,
+          "DbInstanceStatus": "available",
+          "MasterUsername": "postgres",
+          "AllocatedStorage": 20,
+          "PreferredBackupWindow": "00:58-01:28",
+          "BackupRetentionPeriod": 1,
+          "DbParameterGroups": [
+            {
+              "DbParameterGroupName": "default.postgres18",
+              "ParameterApplyStatus": "in-sync"
+            }
+          ],
+          "AvailabilityZone": "eu-north-1a",
+          "DbSubnetGroup": {
+            "DbSubnetGroupName": "default-vpc-07ba501bd1dc4580f",
+            "DbSubnetGroupDescription": "Created from the RDS Management Console",
+            "VpcId": "vpc-07ba501bd1dc4580f",
+            "SubnetGroupStatus": "Complete",
+            "Subnets": [
+              {
+                "SubnetIdentifier": "subnet-07b5de66fa9767a1c",
+                "SubnetAvailabilityZone": {
+                  "Name": "eu-north-1c"
+                },
+                "SubnetStatus": "Active"
+              },
+              {
+                "SubnetIdentifier": "subnet-08bce8d6314797186",
+                "SubnetAvailabilityZone": {
+                  "Name": "eu-north-1a"
+                },
+                "SubnetStatus": "Active"
+              },
+              {
+                "SubnetIdentifier": "subnet-04159497e88c75fd8",
+                "SubnetAvailabilityZone": {
+                  "Name": "eu-north-1b"
+                },
+                "SubnetStatus": "Active"
+              }
+            ]
+          },
+          "PreferredMaintenanceWindow": "mon:02:12-mon:02:42",
+          "LatestRestorableTime": "2026-11-10T23:14:33.000Z",
+          "AutoMinorVersionUpgrade": true,
+          "LicenseModel": "postgresql-license",
+          "OptionGroupMemberships": [
+            {
+              "OptionGroupName": "default:postgres-18",
+              "Status": "in-sync"
+            }
+          ],
+          "StorageType": "gp2",
+          "CopyTagsToSnapshot": true,
+          "MonitoringInterval": 0,
+          "PerformanceInsightsEnabled": true,
+          "PerformanceInsightsKmsKeyId": "arn:aws:kms:eu-north-1:515048575293:key/c784e03b-c228-4823-9488-ed9df0f4651c",
+          "PerformanceInsightsRetentionPeriod": 7,
+          "MaxAllocatedStorage": 1000
+        }
+      }
+    }
+  ],
+  "ProductName": "Security Hub",
+  "CompanyName": "AWS",
+  "Region": "eu-north-1",
+  "Types": [
+    "Effects/Data Exposure"
+  ],
+  "FirstObservedAt": "2026-11-10T23:16:38.543Z",
+  "LastObservedAt": "2026-11-10T23:16:38.543Z",
+  "Severity": {
+    "Label": "CRITICAL",
+    "Normalized": 90,
+    "Original": "CRITICAL"
+  },
+  "Remediation": {
+    "Recommendation": {
+      "Text": "To remove public access from RDS DB instances, see \"Modifying an Amazon RDS DB instance\" in the Amazon RDS User Guide. For Public access, choose No.",
+      "Url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.DBInstance.Modifying.html"
+    }
+  },
+  "ProductFields": {
+    "RelatedAWSResources:0/name": "securityhub-rds-instance-public-access-check-c8875585",
+    "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
+    "aws/securityhub/ProductName": "Security Hub",
+    "aws/securityhub/CompanyName": "AWS",
+    "Resources:0/Id": "arn:aws:rds:eu-north-1:515048575293:db:database-1",
+    "aws/securityhub/FindingId": "arn:aws:securityhub:eu-north-1::product/aws/securityhub/arn:aws:securityhub:eu-north-1:515048575293:security-control/RDS.2/finding/8698d03c-2172-435f-9dde-c2071ed037bd"
+  },
+  "Compliance": {
+    "Status": "FAILED",
+    "SecurityControlId": "RDS.2",
+    "AssociatedStandards": [
+      {
+        "StandardsId": "standards/aws-foundational-security-best-practices/v/1.0.0"
+      }
+    ]
+  },
+  "WorkflowState": "NEW",
+  "Workflow": {
+    "Status": "NEW"
+  },
+  "RecordState": "ACTIVE",
+  "FindingProviderFields": {
+    "Severity": {
+      "Label": "CRITICAL",
+      "Original": "CRITICAL"
+    },
+    "Types": [
+      "Effects/Data Exposure"
+    ]
+  },
+  "ProcessedAt": "2026-11-10T23:16:58.537Z"
+}
