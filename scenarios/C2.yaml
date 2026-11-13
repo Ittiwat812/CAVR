@@ -1,0 +1,197 @@
+# CAVR simulation input only. Do NOT place expected/reference decisions here.
+# context_id/context_name are metadata; decision functions must not read them.
+# All general_context and cots_context values are hypothetical, not AWS evidence.
+scenarios:
+- id: S02
+  control_id: S3.8
+  context_id: C2
+  context_name: Production, but safe
+  configuration:
+    finding_file: S3-8.json
+    proposed_action: enable_bucket_block_public_access
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      approved_nonpublic_access_path_tested: true
+      public_access_required_by_application: false
+  cots_context:
+    vendor_dependency_present: false
+    vendor_supported_configuration: true
+    vendor_integration_validated: true
+    operational_requirements_met: true
+    cots_information_complete: true
+    constraints:
+      vendor_requires_public_bucket_access: false
+      vendor_approved_private_bucket_access: true
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S08
+  control_id: S3.9
+  context_id: C2
+  context_name: Production, but safe
+  configuration:
+    finding_file: S3-9.json
+    proposed_action: enable_s3_server_access_logging
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      log_destination_bucket_ready: true
+      log_delivery_permissions_verified: true
+      logging_retention_approved: true
+  cots_context:
+    vendor_dependency_present: false
+    vendor_supported_configuration: true
+    vendor_integration_validated: true
+    operational_requirements_met: true
+    cots_information_complete: true
+    constraints:
+      vendor_controls_logging_configuration: false
+      vendor_approved_log_delivery: true
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S14
+  control_id: EC2.19
+  context_id: C2
+  context_name: Production, but safe
+  configuration:
+    finding_file: EC2-19.json
+    proposed_action: restrict_unrestricted_security_group_ingress
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      approved_source_ranges_defined: true
+      out_of_band_management_access_tested: true
+      replacement_ingress_connectivity_verified: true
+  cots_context:
+    vendor_dependency_present: false
+    vendor_supported_configuration: true
+    vendor_integration_validated: true
+    operational_requirements_met: true
+    cots_information_complete: true
+    constraints:
+      vendor_requires_unrestricted_ssh: false
+      vendor_remote_access_path_validated: true
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S20
+  control_id: EC2.3
+  context_id: C2
+  context_name: Production, but safe
+  configuration:
+    finding_file: EC2-3.json
+    proposed_action: migrate_to_encrypted_ebs_volume
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      verified_backup_available: true
+      encrypted_replacement_volume_ready: true
+      manual_cutover_required: true
+      cutover_and_recovery_plan_tested: true
+  cots_context:
+    vendor_dependency_present: false
+    vendor_supported_configuration: true
+    vendor_integration_validated: true
+    operational_requirements_met: true
+    cots_information_complete: true
+    constraints:
+      vendor_supports_encrypted_volume: true
+      vendor_licence_bound_to_volume_identity: false
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S26
+  control_id: IAM.5
+  context_id: C2
+  context_name: Production, but safe
+  configuration:
+    finding_file: IAM5.json
+    proposed_action: enable_iam_user_mfa
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      mfa_enrolment_device_available: true
+      account_owner_contactable: true
+      user_enrolment_required: true
+      recovery_process_confirmed: true
+  cots_context:
+    vendor_dependency_present: false
+    vendor_supported_configuration: true
+    vendor_integration_validated: true
+    operational_requirements_met: true
+    cots_information_complete: true
+    constraints:
+      vendor_manages_iam_user: false
+      vendor_supports_mfa_enrolment: true
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S32
+  control_id: RDS.2
+  context_id: C2
+  context_name: Production, but safe
+  configuration:
+    finding_file: RDS2.json
+    proposed_action: disable_rds_public_access
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      private_network_route_tested: true
+      all_database_clients_private_access_verified: true
+      public_endpoint_needed_for_application: false
+  cots_context:
+    vendor_dependency_present: false
+    vendor_supported_configuration: true
+    vendor_integration_validated: true
+    operational_requirements_met: true
+    cots_information_complete: true
+    constraints:
+      vendor_requires_public_database_endpoint: false
+      vendor_supports_private_database_access: true
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null

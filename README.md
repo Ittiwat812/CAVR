@@ -1,44 +1,48 @@
-# CAVR Minimal — MSc research pilot
+# CAVR
 
 Small **decision-only** prototype, not an AWS remediation executor.
 
-## Structure
-- `main.py`: baseline, context-aware rules, CSV results and metrics
-- `scenarios.yaml`: input findings, proposed actions, simulated COTS contexts
-- `expected.csv`: separately documented reference decisions **for demonstration only**
-- `aws_fetch.py`: optional **read-only** AWS Security Hub CSPM ASFF finding exporter
-- `requirements.txt`: PyYAML and boto3
 
-## Local run (Git Bash, PowerShell or macOS/Linux)
-```bash
-python -m pip install -r requirements.txt
-python main.py
-```
-This writes `results.csv` and prints the three metrics for baseline and CAVR. The initial six labels deliberately follow the toy rules, so the printed results **are not independent evaluation evidence**.
+## How to run
+python -m unittest discover -s tests -v to test logic of prototype
+python src/main.py
+python src/evaluate.py
 
-## AWS (optional)
-1. Use a separate, controlled AWS lab account. Make sure Security Hub CSPM and AWS Config are configured for the selected region/controls and check costs. Do not expose sensitive data or attach vulnerable security groups to a workload.
-2. Configure a read-only identity with `securityhub:GetFindings` (and suitable account/region permissions).
-3. Login using your SSO profile if configured:
-```bash
-aws sso login --profile thesis-readonly
-python aws_fetch.py --profile thesis-readonly --region eu-west-2
-```
-4. Inspect `aws_candidates.csv` for **lab-only** resources and copy the selected `control_id` and `proposed_action` into `scenarios.yaml`. Add business context **manually**; those context fields are synthetic assumptions, not facts discovered by AWS.
-5. Separately define and document expected decisions, with a reviewer or independent rubric; then run `python main.py`. Do not copy expected decisions from the engine outputs.
 
-The exporter uses the ASFF `GetFindings` API and maps only controls S3.8 and EC2.13. AWS Security Hub CSPM produces security findings, **not** this project's auto-fix/guided-fix/alert-only classifications. The `baseline` in this project is an explicitly declared, simplistic configuration-only policy (not an AWS CSPM decision). Proposed actions are researcher-defined candidates, not necessarily recommendations embedded in the AWS finding. This prototype does not modify any AWS resources.
 
-## Definitions
-- `auto-fix`: proposed action passes this project's conditions for safe automation; **no action is executed**.
-- `guided-fix`: context indicates a dependency or the proposed change is not prevalidated.
-- `alert-only`: context is unknown/incomplete or the control/action is unsupported.
-- `change_prevalidated`: a scenario-specific declaration that relevant change impact checks have been completed. Document what this means and what evidence supports it for each action type before a real study.
+# Scenarios
 
-## Metrics
-- Decision appropriateness = correct labels / all scenarios
-- Unsafe auto-fix rate = unsafe auto-fix decisions / all auto-fix decisions; `N/A` when no auto-fix decisions
-- Safe automation coverage = correct auto-fix decisions / scenarios independently judged eligible for safe auto-fix
+Six controls (S3.8, S3.9, EC2.19, EC2.3, IAM.5, RDS.2) × six variations (C1–C6) = 36 scenarios.
 
-### Research validity caveat
-For a dissertation, use independently defined case labels and additional held-out scenarios, avoid circular rule-and-label construction, and report failures, assumptions, scope, and uncertainty. 6 scenarios are only a pilot; scale to ~12-18 diverse cases if feasible. This minimal baseline is **not** a comprehensive commercial CSPM or human-admin baseline.
+## Files
+
+- `scenarios/C1.yaml` ... `scenarios/C6.yaml`: six scenarios each, grouped by variation.
+- `all_scenarios.yaml`: the exact same 36 scenarios in one file. **Use either this file OR the six C1–C6 files, never both together** (to avoid duplicates).
+
+## Fields
+
+- `id`: stable scenario ID S01...S36, matching the user's earlier draft.
+- `control_id` and `context_id`: identifying metadata. Never use `context_id` or `context_name` as decision-rule shortcuts.
+- `configuration`: the AWS finding filename and the *proposed* primary remediation action. The actual ASFF finding stays under `findings/`.
+- `general_context`: hypothetical generic operational facts visible to L2 and CAVR (not L1).
+- `cots_context`: hypothetical vendor/COTS-specific facts visible only to CAVR.
+- YAML `null` = unknown; `false` = explicitly false in the simulated scenario.
+- `alternative_remediation.already_satisfies_original_aws_control` indicates whether the *planned* alternative, as stated, already clears the original AWS control. `false` does not mean the alternative is useless; it may be a temporary compensating control.
+
+## Strict data separation
+
+1. L1 = AWS ASFF finding + proposed action ONLY.
+2. L2 = L1 inputs + `general_context` ONLY.
+3. CAVR = L2 inputs + `cots_context`.
+4. Store reference decisions and justifications separately at `reference/decision.csv` — **do not load it in `src/main.py` or decision rules**.
+5. Do not embed `test_action`, `expected_result`, `expected_decision`, or `auto_fix_safe` in these YAML inputs.
+6. Store predictions separately and compare to the locked reference with `src/evaluate.py`.
+
+## Experiment safeguards
+
+- These are *simulated context assumptions*, NOT observed vendor constraints or verified production connectivity.
+- Before formal evaluation, review scenario facts and technical feasibility independently, record evidence/reasons for each reference decision, and lock both reference and rules.
+- C1 represents a safe, validated change, **not an automatic Auto-fix label**. IAM.5 can require user participation; EC2.3 can require a manual migration/cutover.
+- C6 describes an approved *planned* alternative, **not a completed fix**; compensating controls do not necessarily clear the original Security Hub finding.
+- No AWS changes or remediation actions are executed.
+

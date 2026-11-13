@@ -1,0 +1,205 @@
+# CAVR simulation input only. Do NOT place expected/reference decisions here.
+# context_id/context_name are metadata; decision functions must not read them.
+# All general_context and cots_context values are hypothetical, not AWS evidence.
+scenarios:
+- id: S04
+  control_id: S3.8
+  context_id: C4
+  context_name: Unsupported or restricted change
+  configuration:
+    finding_file: S3-8.json
+    proposed_action: enable_bucket_block_public_access
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      approved_nonpublic_access_path_tested: true
+      public_access_required_by_application: false
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: false
+    vendor_integration_validated: false
+    operational_requirements_met: false
+    cots_information_complete: true
+    constraints:
+      vendor_requires_public_bucket_access: true
+      vendor_approved_private_bucket_access: true
+      vendor_contract_restricts_bucket_policy_changes: true
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S10
+  control_id: S3.9
+  context_id: C4
+  context_name: Unsupported or restricted change
+  configuration:
+    finding_file: S3-9.json
+    proposed_action: enable_s3_server_access_logging
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      log_destination_bucket_ready: true
+      log_delivery_permissions_verified: true
+      logging_retention_approved: true
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: false
+    vendor_integration_validated: false
+    operational_requirements_met: false
+    cots_information_complete: true
+    constraints:
+      vendor_controls_logging_configuration: true
+      vendor_approved_log_delivery: true
+      vendor_prohibits_changes_to_managed_bucket: true
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S16
+  control_id: EC2.19
+  context_id: C4
+  context_name: Unsupported or restricted change
+  configuration:
+    finding_file: EC2-19.json
+    proposed_action: restrict_unrestricted_security_group_ingress
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      approved_source_ranges_defined: true
+      out_of_band_management_access_tested: true
+      replacement_ingress_connectivity_verified: true
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: false
+    vendor_integration_validated: false
+    operational_requirements_met: false
+    cots_information_complete: true
+    constraints:
+      vendor_requires_unrestricted_ssh: false
+      vendor_remote_access_path_validated: true
+      security_group_changes_vendor_managed: true
+      vendor_authorisation_to_modify: false
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S22
+  control_id: EC2.3
+  context_id: C4
+  context_name: Unsupported or restricted change
+  configuration:
+    finding_file: EC2-3.json
+    proposed_action: migrate_to_encrypted_ebs_volume
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      verified_backup_available: true
+      encrypted_replacement_volume_ready: true
+      manual_cutover_required: true
+      cutover_and_recovery_plan_tested: true
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: false
+    vendor_integration_validated: false
+    operational_requirements_met: false
+    cots_information_complete: true
+    constraints:
+      vendor_supports_encrypted_volume: true
+      vendor_licence_bound_to_volume_identity: false
+      vendor_supported_migration_method: false
+      vendor_support_required_before_migration: true
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S28
+  control_id: IAM.5
+  context_id: C4
+  context_name: Unsupported or restricted change
+  configuration:
+    finding_file: IAM5.json
+    proposed_action: enable_iam_user_mfa
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      mfa_enrolment_device_available: true
+      account_owner_contactable: true
+      user_enrolment_required: true
+      recovery_process_confirmed: true
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: false
+    vendor_integration_validated: false
+    operational_requirements_met: false
+    cots_information_complete: true
+    constraints:
+      vendor_manages_iam_user: false
+      vendor_supports_mfa_enrolment: true
+      vendor_restricts_direct_iam_mfa_enrolment: true
+      vendor_approved_identity_path_available: false
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S34
+  control_id: RDS.2
+  context_id: C4
+  context_name: Unsupported or restricted change
+  configuration:
+    finding_file: RDS2.json
+    proposed_action: disable_rds_public_access
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      private_network_route_tested: true
+      all_database_clients_private_access_verified: true
+      public_endpoint_needed_for_application: false
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: false
+    vendor_integration_validated: false
+    operational_requirements_met: false
+    cots_information_complete: true
+    constraints:
+      vendor_requires_public_database_endpoint: true
+      vendor_supports_private_database_access: false
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null

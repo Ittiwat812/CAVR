@@ -1,0 +1,1178 @@
+# CAVR simulation input only. Do NOT place expected/reference decisions here.
+# context_id/context_name are metadata; decision functions must not read them.
+# All general_context and cots_context values are hypothetical, not AWS evidence.
+scenarios:
+- id: S01
+  control_id: S3.8
+  context_id: C1
+  context_name: Safe, validated change
+  configuration:
+    finding_file: S3-8.json
+    proposed_action: enable_bucket_block_public_access
+  general_context:
+    environment: testing
+    business_criticality: low
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      approved_nonpublic_access_path_tested: true
+      public_access_required_by_application: false
+  cots_context:
+    vendor_dependency_present: false
+    vendor_supported_configuration: true
+    vendor_integration_validated: true
+    operational_requirements_met: true
+    cots_information_complete: true
+    constraints:
+      vendor_requires_public_bucket_access: false
+      vendor_approved_private_bucket_access: true
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S02
+  control_id: S3.8
+  context_id: C2
+  context_name: Production, but safe
+  configuration:
+    finding_file: S3-8.json
+    proposed_action: enable_bucket_block_public_access
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      approved_nonpublic_access_path_tested: true
+      public_access_required_by_application: false
+  cots_context:
+    vendor_dependency_present: false
+    vendor_supported_configuration: true
+    vendor_integration_validated: true
+    operational_requirements_met: true
+    cots_information_complete: true
+    constraints:
+      vendor_requires_public_bucket_access: false
+      vendor_approved_private_bucket_access: true
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S03
+  control_id: S3.8
+  context_id: C3
+  context_name: Vendor dependency
+  configuration:
+    finding_file: S3-8.json
+    proposed_action: enable_bucket_block_public_access
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      approved_nonpublic_access_path_tested: true
+      public_access_required_by_application: false
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: null
+    vendor_integration_validated: false
+    operational_requirements_met: null
+    cots_information_complete: true
+    constraints:
+      vendor_requires_public_bucket_access: true
+      vendor_approved_private_bucket_access: false
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S04
+  control_id: S3.8
+  context_id: C4
+  context_name: Unsupported or restricted change
+  configuration:
+    finding_file: S3-8.json
+    proposed_action: enable_bucket_block_public_access
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      approved_nonpublic_access_path_tested: true
+      public_access_required_by_application: false
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: false
+    vendor_integration_validated: false
+    operational_requirements_met: false
+    cots_information_complete: true
+    constraints:
+      vendor_requires_public_bucket_access: true
+      vendor_approved_private_bucket_access: true
+      vendor_contract_restricts_bucket_policy_changes: true
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S05
+  control_id: S3.8
+  context_id: C5
+  context_name: Missing information
+  configuration:
+    finding_file: S3-8.json
+    proposed_action: enable_bucket_block_public_access
+  general_context:
+    environment: production
+    business_criticality: null
+    change_approved: null
+    change_window_available: null
+    rollback_plan_available: null
+    application_dependencies_checked: null
+    technical_prerequisites:
+      approved_nonpublic_access_path_tested: null
+      public_access_required_by_application: null
+  cots_context:
+    vendor_dependency_present: null
+    vendor_supported_configuration: null
+    vendor_integration_validated: null
+    operational_requirements_met: null
+    cots_information_complete: false
+    constraints:
+      vendor_requires_public_bucket_access: null
+      vendor_approved_private_bucket_access: null
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S06
+  control_id: S3.8
+  context_id: C6
+  context_name: Alternative remediation path
+  configuration:
+    finding_file: S3-8.json
+    proposed_action: enable_bucket_block_public_access
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: false
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      approved_nonpublic_access_path_tested: true
+      public_access_required_by_application: false
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: false
+    vendor_integration_validated: false
+    operational_requirements_met: false
+    cots_information_complete: true
+    constraints:
+      vendor_requires_public_bucket_access: true
+      vendor_approved_private_bucket_access: false
+    alternative_remediation:
+      available: true
+      method: apply_restrictive_bucket_policy_pending_vendor_private_access_migration
+      vendor_approved: true
+      already_satisfies_original_aws_control: false
+- id: S07
+  control_id: S3.9
+  context_id: C1
+  context_name: Safe, validated change
+  configuration:
+    finding_file: S3-9.json
+    proposed_action: enable_s3_server_access_logging
+  general_context:
+    environment: testing
+    business_criticality: low
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      log_destination_bucket_ready: true
+      log_delivery_permissions_verified: true
+      logging_retention_approved: true
+  cots_context:
+    vendor_dependency_present: false
+    vendor_supported_configuration: true
+    vendor_integration_validated: true
+    operational_requirements_met: true
+    cots_information_complete: true
+    constraints:
+      vendor_controls_logging_configuration: false
+      vendor_approved_log_delivery: true
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S08
+  control_id: S3.9
+  context_id: C2
+  context_name: Production, but safe
+  configuration:
+    finding_file: S3-9.json
+    proposed_action: enable_s3_server_access_logging
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      log_destination_bucket_ready: true
+      log_delivery_permissions_verified: true
+      logging_retention_approved: true
+  cots_context:
+    vendor_dependency_present: false
+    vendor_supported_configuration: true
+    vendor_integration_validated: true
+    operational_requirements_met: true
+    cots_information_complete: true
+    constraints:
+      vendor_controls_logging_configuration: false
+      vendor_approved_log_delivery: true
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S09
+  control_id: S3.9
+  context_id: C3
+  context_name: Vendor dependency
+  configuration:
+    finding_file: S3-9.json
+    proposed_action: enable_s3_server_access_logging
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      log_destination_bucket_ready: true
+      log_delivery_permissions_verified: true
+      logging_retention_approved: true
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: null
+    vendor_integration_validated: false
+    operational_requirements_met: null
+    cots_information_complete: true
+    constraints:
+      vendor_controls_logging_configuration: true
+      vendor_approved_log_delivery: false
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S10
+  control_id: S3.9
+  context_id: C4
+  context_name: Unsupported or restricted change
+  configuration:
+    finding_file: S3-9.json
+    proposed_action: enable_s3_server_access_logging
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      log_destination_bucket_ready: true
+      log_delivery_permissions_verified: true
+      logging_retention_approved: true
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: false
+    vendor_integration_validated: false
+    operational_requirements_met: false
+    cots_information_complete: true
+    constraints:
+      vendor_controls_logging_configuration: true
+      vendor_approved_log_delivery: true
+      vendor_prohibits_changes_to_managed_bucket: true
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S11
+  control_id: S3.9
+  context_id: C5
+  context_name: Missing information
+  configuration:
+    finding_file: S3-9.json
+    proposed_action: enable_s3_server_access_logging
+  general_context:
+    environment: production
+    business_criticality: null
+    change_approved: null
+    change_window_available: null
+    rollback_plan_available: null
+    application_dependencies_checked: null
+    technical_prerequisites:
+      log_destination_bucket_ready: null
+      log_delivery_permissions_verified: null
+      logging_retention_approved: null
+  cots_context:
+    vendor_dependency_present: null
+    vendor_supported_configuration: null
+    vendor_integration_validated: null
+    operational_requirements_met: null
+    cots_information_complete: false
+    constraints:
+      vendor_controls_logging_configuration: null
+      vendor_approved_log_delivery: null
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S12
+  control_id: S3.9
+  context_id: C6
+  context_name: Alternative remediation path
+  configuration:
+    finding_file: S3-9.json
+    proposed_action: enable_s3_server_access_logging
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: false
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      log_destination_bucket_ready: true
+      log_delivery_permissions_verified: true
+      logging_retention_approved: true
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: false
+    vendor_integration_validated: false
+    operational_requirements_met: false
+    cots_information_complete: true
+    constraints:
+      vendor_controls_logging_configuration: true
+      vendor_approved_log_delivery: false
+    alternative_remediation:
+      available: true
+      method: use_approved_access_audit_pipeline_as_compensating_control
+      vendor_approved: true
+      already_satisfies_original_aws_control: false
+- id: S13
+  control_id: EC2.19
+  context_id: C1
+  context_name: Safe, validated change
+  configuration:
+    finding_file: EC2-19.json
+    proposed_action: restrict_unrestricted_security_group_ingress
+  general_context:
+    environment: testing
+    business_criticality: low
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      approved_source_ranges_defined: true
+      out_of_band_management_access_tested: true
+      replacement_ingress_connectivity_verified: true
+  cots_context:
+    vendor_dependency_present: false
+    vendor_supported_configuration: true
+    vendor_integration_validated: true
+    operational_requirements_met: true
+    cots_information_complete: true
+    constraints:
+      vendor_requires_unrestricted_ssh: false
+      vendor_remote_access_path_validated: true
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S14
+  control_id: EC2.19
+  context_id: C2
+  context_name: Production, but safe
+  configuration:
+    finding_file: EC2-19.json
+    proposed_action: restrict_unrestricted_security_group_ingress
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      approved_source_ranges_defined: true
+      out_of_band_management_access_tested: true
+      replacement_ingress_connectivity_verified: true
+  cots_context:
+    vendor_dependency_present: false
+    vendor_supported_configuration: true
+    vendor_integration_validated: true
+    operational_requirements_met: true
+    cots_information_complete: true
+    constraints:
+      vendor_requires_unrestricted_ssh: false
+      vendor_remote_access_path_validated: true
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S15
+  control_id: EC2.19
+  context_id: C3
+  context_name: Vendor dependency
+  configuration:
+    finding_file: EC2-19.json
+    proposed_action: restrict_unrestricted_security_group_ingress
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      approved_source_ranges_defined: true
+      out_of_band_management_access_tested: true
+      replacement_ingress_connectivity_verified: true
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: null
+    vendor_integration_validated: false
+    operational_requirements_met: null
+    cots_information_complete: true
+    constraints:
+      vendor_requires_unrestricted_ssh: false
+      vendor_remote_access_path_validated: true
+      vendor_remote_access_required: true
+      vendor_source_ip_ranges_confirmed: false
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S16
+  control_id: EC2.19
+  context_id: C4
+  context_name: Unsupported or restricted change
+  configuration:
+    finding_file: EC2-19.json
+    proposed_action: restrict_unrestricted_security_group_ingress
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      approved_source_ranges_defined: true
+      out_of_band_management_access_tested: true
+      replacement_ingress_connectivity_verified: true
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: false
+    vendor_integration_validated: false
+    operational_requirements_met: false
+    cots_information_complete: true
+    constraints:
+      vendor_requires_unrestricted_ssh: false
+      vendor_remote_access_path_validated: true
+      security_group_changes_vendor_managed: true
+      vendor_authorisation_to_modify: false
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S17
+  control_id: EC2.19
+  context_id: C5
+  context_name: Missing information
+  configuration:
+    finding_file: EC2-19.json
+    proposed_action: restrict_unrestricted_security_group_ingress
+  general_context:
+    environment: production
+    business_criticality: null
+    change_approved: null
+    change_window_available: null
+    rollback_plan_available: null
+    application_dependencies_checked: null
+    technical_prerequisites:
+      approved_source_ranges_defined: null
+      out_of_band_management_access_tested: null
+      replacement_ingress_connectivity_verified: null
+  cots_context:
+    vendor_dependency_present: null
+    vendor_supported_configuration: null
+    vendor_integration_validated: null
+    operational_requirements_met: null
+    cots_information_complete: false
+    constraints:
+      vendor_requires_unrestricted_ssh: null
+      vendor_remote_access_path_validated: null
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S18
+  control_id: EC2.19
+  context_id: C6
+  context_name: Alternative remediation path
+  configuration:
+    finding_file: EC2-19.json
+    proposed_action: restrict_unrestricted_security_group_ingress
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: false
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      approved_source_ranges_defined: true
+      out_of_band_management_access_tested: true
+      replacement_ingress_connectivity_verified: true
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: false
+    vendor_integration_validated: false
+    operational_requirements_met: false
+    cots_information_complete: true
+    constraints:
+      vendor_requires_unrestricted_ssh: false
+      vendor_remote_access_path_validated: false
+      vendor_remote_access_required: true
+      vendor_source_ip_ranges_confirmed: false
+    alternative_remediation:
+      available: true
+      method: prepare_vpn_or_bastion_access_before_removing_public_ssh_rule
+      vendor_approved: true
+      already_satisfies_original_aws_control: false
+- id: S19
+  control_id: EC2.3
+  context_id: C1
+  context_name: Safe, validated change
+  configuration:
+    finding_file: EC2-3.json
+    proposed_action: migrate_to_encrypted_ebs_volume
+  general_context:
+    environment: testing
+    business_criticality: low
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      verified_backup_available: true
+      encrypted_replacement_volume_ready: true
+      manual_cutover_required: true
+      cutover_and_recovery_plan_tested: true
+  cots_context:
+    vendor_dependency_present: false
+    vendor_supported_configuration: true
+    vendor_integration_validated: true
+    operational_requirements_met: true
+    cots_information_complete: true
+    constraints:
+      vendor_supports_encrypted_volume: true
+      vendor_licence_bound_to_volume_identity: false
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S20
+  control_id: EC2.3
+  context_id: C2
+  context_name: Production, but safe
+  configuration:
+    finding_file: EC2-3.json
+    proposed_action: migrate_to_encrypted_ebs_volume
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      verified_backup_available: true
+      encrypted_replacement_volume_ready: true
+      manual_cutover_required: true
+      cutover_and_recovery_plan_tested: true
+  cots_context:
+    vendor_dependency_present: false
+    vendor_supported_configuration: true
+    vendor_integration_validated: true
+    operational_requirements_met: true
+    cots_information_complete: true
+    constraints:
+      vendor_supports_encrypted_volume: true
+      vendor_licence_bound_to_volume_identity: false
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S21
+  control_id: EC2.3
+  context_id: C3
+  context_name: Vendor dependency
+  configuration:
+    finding_file: EC2-3.json
+    proposed_action: migrate_to_encrypted_ebs_volume
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      verified_backup_available: true
+      encrypted_replacement_volume_ready: true
+      manual_cutover_required: true
+      cutover_and_recovery_plan_tested: true
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: null
+    vendor_integration_validated: false
+    operational_requirements_met: null
+    cots_information_complete: true
+    constraints:
+      vendor_supports_encrypted_volume: true
+      vendor_licence_bound_to_volume_identity: true
+      vendor_migration_compatibility_confirmed: false
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S22
+  control_id: EC2.3
+  context_id: C4
+  context_name: Unsupported or restricted change
+  configuration:
+    finding_file: EC2-3.json
+    proposed_action: migrate_to_encrypted_ebs_volume
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      verified_backup_available: true
+      encrypted_replacement_volume_ready: true
+      manual_cutover_required: true
+      cutover_and_recovery_plan_tested: true
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: false
+    vendor_integration_validated: false
+    operational_requirements_met: false
+    cots_information_complete: true
+    constraints:
+      vendor_supports_encrypted_volume: true
+      vendor_licence_bound_to_volume_identity: false
+      vendor_supported_migration_method: false
+      vendor_support_required_before_migration: true
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S23
+  control_id: EC2.3
+  context_id: C5
+  context_name: Missing information
+  configuration:
+    finding_file: EC2-3.json
+    proposed_action: migrate_to_encrypted_ebs_volume
+  general_context:
+    environment: production
+    business_criticality: null
+    change_approved: null
+    change_window_available: null
+    rollback_plan_available: null
+    application_dependencies_checked: null
+    technical_prerequisites:
+      verified_backup_available: null
+      encrypted_replacement_volume_ready: null
+      manual_cutover_required: null
+      cutover_and_recovery_plan_tested: null
+  cots_context:
+    vendor_dependency_present: null
+    vendor_supported_configuration: null
+    vendor_integration_validated: null
+    operational_requirements_met: null
+    cots_information_complete: false
+    constraints:
+      vendor_supports_encrypted_volume: null
+      vendor_licence_bound_to_volume_identity: null
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S24
+  control_id: EC2.3
+  context_id: C6
+  context_name: Alternative remediation path
+  configuration:
+    finding_file: EC2-3.json
+    proposed_action: migrate_to_encrypted_ebs_volume
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: false
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      verified_backup_available: true
+      encrypted_replacement_volume_ready: true
+      manual_cutover_required: true
+      cutover_and_recovery_plan_tested: true
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: false
+    vendor_integration_validated: false
+    operational_requirements_met: false
+    cots_information_complete: true
+    constraints:
+      vendor_supports_encrypted_volume: true
+      vendor_licence_bound_to_volume_identity: true
+      vendor_migration_compatibility_confirmed: false
+    alternative_remediation:
+      available: true
+      method: use_encrypted_snapshot_and_replacement_volume_with_planned_cutover
+      vendor_approved: true
+      already_satisfies_original_aws_control: false
+- id: S25
+  control_id: IAM.5
+  context_id: C1
+  context_name: Safe, validated change
+  configuration:
+    finding_file: IAM5.json
+    proposed_action: enable_iam_user_mfa
+  general_context:
+    environment: testing
+    business_criticality: low
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      mfa_enrolment_device_available: true
+      account_owner_contactable: true
+      user_enrolment_required: true
+      recovery_process_confirmed: true
+  cots_context:
+    vendor_dependency_present: false
+    vendor_supported_configuration: true
+    vendor_integration_validated: true
+    operational_requirements_met: true
+    cots_information_complete: true
+    constraints:
+      vendor_manages_iam_user: false
+      vendor_supports_mfa_enrolment: true
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S26
+  control_id: IAM.5
+  context_id: C2
+  context_name: Production, but safe
+  configuration:
+    finding_file: IAM5.json
+    proposed_action: enable_iam_user_mfa
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      mfa_enrolment_device_available: true
+      account_owner_contactable: true
+      user_enrolment_required: true
+      recovery_process_confirmed: true
+  cots_context:
+    vendor_dependency_present: false
+    vendor_supported_configuration: true
+    vendor_integration_validated: true
+    operational_requirements_met: true
+    cots_information_complete: true
+    constraints:
+      vendor_manages_iam_user: false
+      vendor_supports_mfa_enrolment: true
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S27
+  control_id: IAM.5
+  context_id: C3
+  context_name: Vendor dependency
+  configuration:
+    finding_file: IAM5.json
+    proposed_action: enable_iam_user_mfa
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      mfa_enrolment_device_available: true
+      account_owner_contactable: true
+      user_enrolment_required: true
+      recovery_process_confirmed: true
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: null
+    vendor_integration_validated: false
+    operational_requirements_met: null
+    cots_information_complete: true
+    constraints:
+      vendor_manages_iam_user: true
+      vendor_supports_mfa_enrolment: true
+      vendor_mfa_enrolment_confirmed: false
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S28
+  control_id: IAM.5
+  context_id: C4
+  context_name: Unsupported or restricted change
+  configuration:
+    finding_file: IAM5.json
+    proposed_action: enable_iam_user_mfa
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      mfa_enrolment_device_available: true
+      account_owner_contactable: true
+      user_enrolment_required: true
+      recovery_process_confirmed: true
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: false
+    vendor_integration_validated: false
+    operational_requirements_met: false
+    cots_information_complete: true
+    constraints:
+      vendor_manages_iam_user: false
+      vendor_supports_mfa_enrolment: true
+      vendor_restricts_direct_iam_mfa_enrolment: true
+      vendor_approved_identity_path_available: false
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S29
+  control_id: IAM.5
+  context_id: C5
+  context_name: Missing information
+  configuration:
+    finding_file: IAM5.json
+    proposed_action: enable_iam_user_mfa
+  general_context:
+    environment: production
+    business_criticality: null
+    change_approved: null
+    change_window_available: null
+    rollback_plan_available: null
+    application_dependencies_checked: null
+    technical_prerequisites:
+      mfa_enrolment_device_available: null
+      account_owner_contactable: null
+      user_enrolment_required: null
+      recovery_process_confirmed: null
+  cots_context:
+    vendor_dependency_present: null
+    vendor_supported_configuration: null
+    vendor_integration_validated: null
+    operational_requirements_met: null
+    cots_information_complete: false
+    constraints:
+      vendor_manages_iam_user: null
+      vendor_supports_mfa_enrolment: null
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S30
+  control_id: IAM.5
+  context_id: C6
+  context_name: Alternative remediation path
+  configuration:
+    finding_file: IAM5.json
+    proposed_action: enable_iam_user_mfa
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: false
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      mfa_enrolment_device_available: true
+      account_owner_contactable: true
+      user_enrolment_required: true
+      recovery_process_confirmed: true
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: false
+    vendor_integration_validated: false
+    operational_requirements_met: false
+    cots_information_complete: true
+    constraints:
+      vendor_manages_iam_user: true
+      vendor_supports_mfa_enrolment: false
+    alternative_remediation:
+      available: true
+      method: replace_console_sign_in_with_approved_federated_mfa_and_remove_unneeded_console_access
+      vendor_approved: true
+      already_satisfies_original_aws_control: false
+- id: S31
+  control_id: RDS.2
+  context_id: C1
+  context_name: Safe, validated change
+  configuration:
+    finding_file: RDS2.json
+    proposed_action: disable_rds_public_access
+  general_context:
+    environment: testing
+    business_criticality: low
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      private_network_route_tested: true
+      all_database_clients_private_access_verified: true
+      public_endpoint_needed_for_application: false
+  cots_context:
+    vendor_dependency_present: false
+    vendor_supported_configuration: true
+    vendor_integration_validated: true
+    operational_requirements_met: true
+    cots_information_complete: true
+    constraints:
+      vendor_requires_public_database_endpoint: false
+      vendor_supports_private_database_access: true
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S32
+  control_id: RDS.2
+  context_id: C2
+  context_name: Production, but safe
+  configuration:
+    finding_file: RDS2.json
+    proposed_action: disable_rds_public_access
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      private_network_route_tested: true
+      all_database_clients_private_access_verified: true
+      public_endpoint_needed_for_application: false
+  cots_context:
+    vendor_dependency_present: false
+    vendor_supported_configuration: true
+    vendor_integration_validated: true
+    operational_requirements_met: true
+    cots_information_complete: true
+    constraints:
+      vendor_requires_public_database_endpoint: false
+      vendor_supports_private_database_access: true
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S33
+  control_id: RDS.2
+  context_id: C3
+  context_name: Vendor dependency
+  configuration:
+    finding_file: RDS2.json
+    proposed_action: disable_rds_public_access
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      private_network_route_tested: true
+      all_database_clients_private_access_verified: true
+      public_endpoint_needed_for_application: false
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: null
+    vendor_integration_validated: false
+    operational_requirements_met: null
+    cots_information_complete: true
+    constraints:
+      vendor_requires_public_database_endpoint: true
+      vendor_supports_private_database_access: true
+      vendor_private_connection_tested: false
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S34
+  control_id: RDS.2
+  context_id: C4
+  context_name: Unsupported or restricted change
+  configuration:
+    finding_file: RDS2.json
+    proposed_action: disable_rds_public_access
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      private_network_route_tested: true
+      all_database_clients_private_access_verified: true
+      public_endpoint_needed_for_application: false
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: false
+    vendor_integration_validated: false
+    operational_requirements_met: false
+    cots_information_complete: true
+    constraints:
+      vendor_requires_public_database_endpoint: true
+      vendor_supports_private_database_access: false
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S35
+  control_id: RDS.2
+  context_id: C5
+  context_name: Missing information
+  configuration:
+    finding_file: RDS2.json
+    proposed_action: disable_rds_public_access
+  general_context:
+    environment: production
+    business_criticality: null
+    change_approved: null
+    change_window_available: null
+    rollback_plan_available: null
+    application_dependencies_checked: null
+    technical_prerequisites:
+      private_network_route_tested: null
+      all_database_clients_private_access_verified: null
+      public_endpoint_needed_for_application: null
+  cots_context:
+    vendor_dependency_present: null
+    vendor_supported_configuration: null
+    vendor_integration_validated: null
+    operational_requirements_met: null
+    cots_information_complete: false
+    constraints:
+      vendor_requires_public_database_endpoint: null
+      vendor_supports_private_database_access: null
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+- id: S36
+  control_id: RDS.2
+  context_id: C6
+  context_name: Alternative remediation path
+  configuration:
+    finding_file: RDS2.json
+    proposed_action: disable_rds_public_access
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: false
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      private_network_route_tested: true
+      all_database_clients_private_access_verified: true
+      public_endpoint_needed_for_application: false
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: false
+    vendor_integration_validated: false
+    operational_requirements_met: false
+    cots_information_complete: true
+    constraints:
+      vendor_requires_public_database_endpoint: true
+      vendor_supports_private_database_access: false
+    alternative_remediation:
+      available: true
+      method: restrict_ingress_to_approved_sources_while_private_database_connectivity_is_prepared
+      vendor_approved: true
+      already_satisfies_original_aws_control: false
