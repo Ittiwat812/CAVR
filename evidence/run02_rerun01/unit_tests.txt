@@ -1,0 +1,12 @@
+test_36_scenarios (test_decision_rules.CAVRTests.test_36_scenarios) ... ok
+test_cavr_reacts_to_vendor_constraint (test_decision_rules.CAVRTests.test_cavr_reacts_to_vendor_constraint) ... ok
+test_l1_does_not_see_general_or_cots (test_decision_rules.CAVRTests.test_l1_does_not_see_general_or_cots) ... ok
+test_l2_does_not_see_cots (test_decision_rules.CAVRTests.test_l2_does_not_see_cots) ... ok
+test_manual_cutover_is_guided (test_decision_rules.CAVRTests.test_manual_cutover_is_guided) ... ok
+test_mismatched_action (test_decision_rules.CAVRTests.test_mismatched_action) ... ok
+test_missing_generic_context_fails_closed (test_decision_rules.CAVRTests.test_missing_generic_context_fails_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.097s
+
+OK

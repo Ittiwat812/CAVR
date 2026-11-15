@@ -1,0 +1,9 @@
+test_cots_unsupported_changes_only_cavr (run03_test_context_sensitivity.ContextSensitivityTests.test_cots_unsupported_changes_only_cavr) ... ok
+test_incomplete_cots_context_blocks_cavr_only (run03_test_context_sensitivity.ContextSensitivityTests.test_incomplete_cots_context_blocks_cavr_only) ... ok
+test_missing_generic_approval_does_not_change_l1 (run03_test_context_sensitivity.ContextSensitivityTests.test_missing_generic_approval_does_not_change_l1) ... ok
+test_unsupported_action_is_not_auto_fixed (run03_test_context_sensitivity.ContextSensitivityTests.test_unsupported_action_is_not_auto_fixed) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.056s
+
+OK

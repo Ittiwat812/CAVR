@@ -16,9 +16,13 @@ REQUIRES_REVIEW = {
 
 def run_cavr(finding: dict, proposed_action: str,
              general_context: dict, cots_context: dict) -> dict:
+
+    # L1 + L2
     generic = run_l2(finding, proposed_action, general_context)
     if generic["decision"] == "Alert-only":
         return generic
+
+    # Analyse COTS Constraints
     if not isinstance(cots_context, dict):
         return result("Alert-only", "COTS operational context is absent.")
     if cots_context.get("cots_information_complete") is not True:

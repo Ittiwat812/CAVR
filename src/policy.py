@@ -10,7 +10,7 @@ ACTIONS = {
 }
 
 # For each control, generic context must confirm these conditions.
-# These are researcher-defined readiness criteria; not AWS policy output.
+# These are researcher-defined and AI criteria based on AWS security guidance, NIST SP 800-128 and AWS operational practices; not AWS policy output.
 TECHNICAL_PREREQUISITES = {
     "S3.8": {
         "approved_nonpublic_access_path_tested": True,

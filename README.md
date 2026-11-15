@@ -5,8 +5,8 @@ Small **decision-only** prototype, not an AWS remediation executor.
 
 ## How to run
 python -m unittest discover -s tests -v to test logic of prototype
-python src/main.py
-python src/evaluate.py
+python src/main.py to create 108 prediction (3*36)
+python src/evaluate.py to evaluation the prediction comparing with decision and give the output "comparisons.csv" to check how it different
 
 
 

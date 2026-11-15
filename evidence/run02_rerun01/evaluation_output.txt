@@ -1,0 +1,7 @@
+=== RESEARCH EVALUATION (researcher-defined references) ===
+L1   | Decision appropriateness: 44.44% | Unsafe auto-fix: 66.67% | Safe automation coverage: 100.0%
+L2   | Decision appropriateness: 72.22% | Unsafe auto-fix: 50.0% | Safe automation coverage: 100.0%
+CAVR | Decision appropriateness: 97.22% | Unsafe auto-fix: 0.0% | Safe automation coverage: 100.0%
+Details: C:\Users\User\OneDrive\Desktop\Msc\LD7029_Dissertation\CAVR\results\comparisons.csv
+Metrics: C:\Users\User\OneDrive\Desktop\Msc\LD7029_Dissertation\CAVR\results\metrics.csv
+These results are NOT independent external validation.

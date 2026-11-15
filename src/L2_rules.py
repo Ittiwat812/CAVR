@@ -11,9 +11,13 @@ GENERIC_FLAGS = (
 
 
 def run_l2(finding: dict, proposed_action: str, general_context: dict) -> dict:
+
+    # L1 baseline
     baseline = run_l1(finding, proposed_action)
     if baseline["decision"] == "Alert-only":
         return baseline
+
+    # Analyse general_context
     if not isinstance(general_context, dict):
         return result("Alert-only", "Generic operational context is absent.")
     environment = general_context.get("environment")
