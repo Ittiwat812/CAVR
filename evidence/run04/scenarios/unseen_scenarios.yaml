@@ -1,0 +1,427 @@
+# Round 04 held-out test inputs only. NEVER include expected decisions here.
+# Context assumptions are simulated; findings are taken separately from findings/*.json.
+scenarios:
+- id: U01
+  control_id: S3.8
+  context_id: U1
+  context_name: Vendor public access until manual cutover
+  configuration:
+    finding_file: S3-8.json
+    proposed_action: enable_bucket_block_public_access
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      approved_nonpublic_access_path_tested: true
+      public_access_required_by_application: false
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: true
+    vendor_integration_validated: true
+    operational_requirements_met: true
+    cots_information_complete: true
+    constraints:
+      vendor_requires_public_bucket_access: true
+      vendor_approved_private_bucket_access: true
+      manual_vendor_cutover_required: true
+      vendor_cutover_completed: false
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+  scenario_assumption: Production bucket; approved private path exists, but vendor
+    cutover has not yet been completed.
+- id: U02
+  control_id: S3.8
+  context_id: U2
+  context_name: Validated staging vendor private access
+  configuration:
+    finding_file: S3-8.json
+    proposed_action: enable_bucket_block_public_access
+  general_context:
+    environment: staging
+    business_criticality: medium
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      approved_nonpublic_access_path_tested: true
+      public_access_required_by_application: false
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: true
+    vendor_integration_validated: true
+    operational_requirements_met: true
+    cots_information_complete: true
+    constraints:
+      vendor_requires_public_bucket_access: false
+      vendor_approved_private_bucket_access: true
+      vendor_cutover_completed: true
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+  scenario_assumption: Staging bucket with an existing vendor integration already
+    migrated to a tested private path; all changes approved.
+- id: U03
+  control_id: S3.9
+  context_id: U1
+  context_name: Approved vendor-managed logging
+  configuration:
+    finding_file: S3-9.json
+    proposed_action: enable_s3_server_access_logging
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      log_destination_bucket_ready: true
+      log_delivery_permissions_verified: true
+      logging_retention_approved: true
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: true
+    vendor_integration_validated: true
+    operational_requirements_met: true
+    cots_information_complete: true
+    constraints:
+      vendor_controls_logging_configuration: true
+      vendor_approved_log_delivery: true
+      vendor_logging_change_authorised: true
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+  scenario_assumption: Production vendor-managed logging; vendor-approved destination,
+    permissions, and retention have been tested.
+- id: U04
+  control_id: S3.9
+  context_id: U2
+  context_name: Missing log destination despite vendor support
+  configuration:
+    finding_file: S3-9.json
+    proposed_action: enable_s3_server_access_logging
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: false
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      log_destination_bucket_ready: false
+      log_delivery_permissions_verified: true
+      logging_retention_approved: true
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: true
+    vendor_integration_validated: true
+    operational_requirements_met: true
+    cots_information_complete: true
+    constraints:
+      vendor_controls_logging_configuration: true
+      vendor_approved_log_delivery: true
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+  scenario_assumption: Production logging approved by vendor but target bucket is
+    not ready and change window is unavailable.
+- id: U05
+  control_id: EC2.19
+  context_id: U1
+  context_name: Validated restricted vendor ingress
+  configuration:
+    finding_file: EC2-19.json
+    proposed_action: restrict_unrestricted_security_group_ingress
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      approved_source_ranges_defined: true
+      out_of_band_management_access_tested: true
+      replacement_ingress_connectivity_verified: true
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: true
+    vendor_integration_validated: true
+    operational_requirements_met: true
+    cots_information_complete: true
+    constraints:
+      vendor_requires_unrestricted_ssh: false
+      vendor_remote_access_path_validated: true
+      vendor_remote_access_required: true
+      vendor_source_ip_ranges_confirmed: true
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+  scenario_assumption: Production with vendor remote access through approved source
+    ranges; restricted path is fully tested.
+- id: U06
+  control_id: EC2.19
+  context_id: U2
+  context_name: Pending vendor SSH migration
+  configuration:
+    finding_file: EC2-19.json
+    proposed_action: restrict_unrestricted_security_group_ingress
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      approved_source_ranges_defined: true
+      out_of_band_management_access_tested: true
+      replacement_ingress_connectivity_verified: true
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: true
+    vendor_integration_validated: true
+    operational_requirements_met: true
+    cots_information_complete: true
+    constraints:
+      vendor_requires_unrestricted_ssh: true
+      vendor_remote_access_path_validated: true
+      vendor_remote_access_required: true
+      vendor_source_ip_ranges_confirmed: true
+      vendor_access_migration_completed: false
+      manual_vendor_cutover_required: true
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+  scenario_assumption: 'Production: vendor still uses unrestricted SSH, although replacement
+    source ranges have been tested; vendor migration is pending.'
+- id: U07
+  control_id: EC2.3
+  context_id: U1
+  context_name: Volume identity licence requires rehosting
+  configuration:
+    finding_file: EC2-3.json
+    proposed_action: migrate_to_encrypted_ebs_volume
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      verified_backup_available: true
+      encrypted_replacement_volume_ready: true
+      manual_cutover_required: true
+      cutover_and_recovery_plan_tested: true
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: true
+    vendor_integration_validated: true
+    operational_requirements_met: true
+    cots_information_complete: true
+    constraints:
+      vendor_supports_encrypted_volume: true
+      vendor_licence_bound_to_volume_identity: true
+      licence_rehost_completed: false
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+  scenario_assumption: Production encrypted replacement is prepared, but COTS licence
+    remains bound to old volume identity and must be rehosted.
+- id: U08
+  control_id: EC2.3
+  context_id: U2
+  context_name: Backup status cannot be verified
+  configuration:
+    finding_file: EC2-3.json
+    proposed_action: migrate_to_encrypted_ebs_volume
+  general_context:
+    environment: staging
+    business_criticality: medium
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      verified_backup_available: null
+      encrypted_replacement_volume_ready: true
+      manual_cutover_required: true
+      cutover_and_recovery_plan_tested: true
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: null
+    vendor_integration_validated: false
+    operational_requirements_met: null
+    cots_information_complete: false
+    constraints:
+      vendor_supports_encrypted_volume: true
+      vendor_licence_bound_to_volume_identity: false
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+  scenario_assumption: Staging replacement volume exists, but backup verification
+    is unknown and vendor compatibility documentation is incomplete.
+- id: U09
+  control_id: IAM.5
+  context_id: U1
+  context_name: Coordinated MFA user enrolment
+  configuration:
+    finding_file: IAM5.json
+    proposed_action: enable_iam_user_mfa
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      mfa_enrolment_device_available: true
+      account_owner_contactable: true
+      user_enrolment_required: true
+      recovery_process_confirmed: true
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: true
+    vendor_integration_validated: true
+    operational_requirements_met: true
+    cots_information_complete: true
+    constraints:
+      vendor_manages_iam_user: true
+      vendor_supports_mfa_enrolment: true
+      mfa_user_enrolment_completed: false
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+  scenario_assumption: Production vendor-managed IAM user; enrolment device and recovery
+    are available, but the account owner must complete MFA enrolment.
+- id: U10
+  control_id: IAM.5
+  context_id: U2
+  context_name: Missing MFA device and recovery evidence
+  configuration:
+    finding_file: IAM5.json
+    proposed_action: enable_iam_user_mfa
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      mfa_enrolment_device_available: false
+      account_owner_contactable: true
+      user_enrolment_required: true
+      recovery_process_confirmed: false
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: null
+    vendor_integration_validated: false
+    operational_requirements_met: null
+    cots_information_complete: false
+    constraints:
+      vendor_manages_iam_user: true
+      vendor_supports_mfa_enrolment: true
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+  scenario_assumption: Production vendor user lacks an enrolment device and a confirmed
+    recovery procedure; some vendor ownership details are unknown.
+- id: U11
+  control_id: RDS.2
+  context_id: U1
+  context_name: Vendor private database access awaiting sign-off
+  configuration:
+    finding_file: RDS2.json
+    proposed_action: disable_rds_public_access
+  general_context:
+    environment: production
+    business_criticality: high
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      private_network_route_tested: true
+      all_database_clients_private_access_verified: true
+      public_endpoint_needed_for_application: false
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: true
+    vendor_integration_validated: false
+    operational_requirements_met: true
+    cots_information_complete: true
+    constraints:
+      vendor_requires_public_database_endpoint: true
+      vendor_supports_private_database_access: true
+      vendor_private_endpoint_integration_signed_off: false
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+  scenario_assumption: Production private route is tested; vendor has not validated
+    its application integration on the new private endpoint.
+- id: U12
+  control_id: RDS.2
+  context_id: U2
+  context_name: Fully validated staging private database
+  configuration:
+    finding_file: RDS2.json
+    proposed_action: disable_rds_public_access
+  general_context:
+    environment: staging
+    business_criticality: medium
+    change_approved: true
+    change_window_available: true
+    rollback_plan_available: true
+    application_dependencies_checked: true
+    technical_prerequisites:
+      private_network_route_tested: true
+      all_database_clients_private_access_verified: true
+      public_endpoint_needed_for_application: false
+  cots_context:
+    vendor_dependency_present: true
+    vendor_supported_configuration: true
+    vendor_integration_validated: true
+    operational_requirements_met: true
+    cots_information_complete: true
+    constraints:
+      vendor_requires_public_database_endpoint: false
+      vendor_supports_private_database_access: true
+      vendor_private_endpoint_integration_signed_off: true
+    alternative_remediation:
+      available: false
+      method: null
+      vendor_approved: null
+      already_satisfies_original_aws_control: null
+  scenario_assumption: 'Staging DB: vendor integration has already migrated to tested
+    private networking with all approvals and recovery confirmed.'

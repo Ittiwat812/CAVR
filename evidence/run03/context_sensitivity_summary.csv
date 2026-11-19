@@ -1,0 +1,5 @@
+test_name,total_checks,passed,failed,status
+cots_unsupported_changes_only_cavr,6,6,0,PASS
+incomplete_cots_context_blocks_cavr_only,6,6,0,PASS
+missing_generic_approval_does_not_change_l1,6,6,0,PASS
+unsupported_action_is_not_auto_fixed,6,6,0,PASS

@@ -9,7 +9,6 @@ GENERIC_FLAGS = (
     "application_dependencies_checked",
 )
 
-
 def run_l2(finding: dict, proposed_action: str, general_context: dict) -> dict:
 
     # L1 baseline
@@ -22,16 +21,22 @@ def run_l2(finding: dict, proposed_action: str, general_context: dict) -> dict:
         return result("Alert-only", "Generic operational context is absent.")
     environment = general_context.get("environment")
     criticality = general_context.get("business_criticality")
+
+    # Case 1 : Contexts are unclear
     if environment not in ("testing", "staging", "production"):
         return result("Alert-only", "Generic environment is missing or unrecognised.")
     if criticality not in ("low", "medium", "high"):
         return result("Alert-only", "Business criticality is missing or unrecognised.")
+
+    # Case 2 : Check Generic_flags whether is clear or not
     for key in GENERIC_FLAGS:
         value = general_context.get(key)
         if value is None:
             return result("Alert-only", f"Missing generic context: {key}.")
         if type(value) is not bool:
             return result("Alert-only", f"Invalid boolean for generic context: {key}.")
+
+    # Case 3 : Check for Technical Prerequisities    
     control = finding["control_id"]
     prereqs = general_context.get("technical_prerequisites") or {}
     for key, safe_value in TECHNICAL_PREREQUISITES[control].items():
@@ -42,9 +47,13 @@ def run_l2(finding: dict, proposed_action: str, general_context: dict) -> dict:
             return result("Alert-only", f"Invalid boolean for prerequisite: {key}.")
         if value != safe_value:
             return result("Guided-fix", f"Technical prerequisite requires review: {key}.")
+        
+    # Case 4 : Incomplete information    
     incomplete = [key for key in GENERIC_FLAGS if general_context[key] is False]
     if incomplete:
         return result("Guided-fix", "Change preparation needed: " + ", ".join(incomplete) + ".")
+    
+    # Case 5: Check Manual Requirement
     manual_key = MANUAL_REQUIREMENTS.get(control)
     if manual_key:
         val = prereqs.get(manual_key)

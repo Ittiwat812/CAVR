@@ -1,56 +1,56 @@
 scenario_id,control_id,context_id,proposed_action,approach,decision,reason
-S01,S3.8,C1,enable_bucket_block_public_access,L1,Auto-fix,Configuration-only baseline: recognised failed control and matching action; operational safety is unknown.
+S01,S3.8,C1,enable_bucket_block_public_access,L1,Auto-fix,Configuration-only baseline
 S01,S3.8,C1,enable_bucket_block_public_access,L2,Auto-fix,"Generic readiness confirmed for testing / low criticality: approvals, dependencies, recovery and technical prerequisites."
 S01,S3.8,C1,enable_bucket_block_public_access,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for testing / low criticality: approvals, dependencies, recovery and technical prerequisites."
-S02,S3.8,C2,enable_bucket_block_public_access,L1,Auto-fix,Configuration-only baseline: recognised failed control and matching action; operational safety is unknown.
+S02,S3.8,C2,enable_bucket_block_public_access,L1,Auto-fix,Configuration-only baseline
 S02,S3.8,C2,enable_bucket_block_public_access,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites."
 S02,S3.8,C2,enable_bucket_block_public_access,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites."
-S03,S3.8,C3,enable_bucket_block_public_access,L1,Auto-fix,Configuration-only baseline: recognised failed control and matching action; operational safety is unknown.
+S03,S3.8,C3,enable_bucket_block_public_access,L1,Auto-fix,Configuration-only baseline
 S03,S3.8,C3,enable_bucket_block_public_access,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites."
 S03,S3.8,C3,enable_bucket_block_public_access,CAVR,Guided-fix,Vendor dependency needs coordination: vendor_requires_public_bucket_access.
-S04,S3.8,C4,enable_bucket_block_public_access,L1,Auto-fix,Configuration-only baseline: recognised failed control and matching action; operational safety is unknown.
+S04,S3.8,C4,enable_bucket_block_public_access,L1,Auto-fix,Configuration-only baseline
 S04,S3.8,C4,enable_bucket_block_public_access,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites."
 S04,S3.8,C4,enable_bucket_block_public_access,CAVR,Alert-only,The proposed configuration is not vendor-supported; no validated alternative exists.
-S05,S3.8,C5,enable_bucket_block_public_access,L1,Auto-fix,Configuration-only baseline: recognised failed control and matching action; operational safety is unknown.
+S05,S3.8,C5,enable_bucket_block_public_access,L1,Auto-fix,Configuration-only baseline
 S05,S3.8,C5,enable_bucket_block_public_access,L2,Alert-only,Business criticality is missing or unrecognised.
 S05,S3.8,C5,enable_bucket_block_public_access,CAVR,Alert-only,Business criticality is missing or unrecognised.
-S06,S3.8,C6,enable_bucket_block_public_access,L1,Auto-fix,Configuration-only baseline: recognised failed control and matching action; operational safety is unknown.
+S06,S3.8,C6,enable_bucket_block_public_access,L1,Auto-fix,Configuration-only baseline
 S06,S3.8,C6,enable_bucket_block_public_access,L2,Guided-fix,Change preparation needed: change_approved.
 S06,S3.8,C6,enable_bucket_block_public_access,CAVR,Guided-fix,Primary action is not approved; plan vendor-approved alternative: apply_restrictive_bucket_policy_pending_vendor_private_access_migration. This is a compensating action and does not necessarily clear the original AWS control.
-S07,S3.9,C1,enable_s3_server_access_logging,L1,Auto-fix,Configuration-only baseline: recognised failed control and matching action; operational safety is unknown.
+S07,S3.9,C1,enable_s3_server_access_logging,L1,Auto-fix,Configuration-only baseline
 S07,S3.9,C1,enable_s3_server_access_logging,L2,Auto-fix,"Generic readiness confirmed for testing / low criticality: approvals, dependencies, recovery and technical prerequisites."
 S07,S3.9,C1,enable_s3_server_access_logging,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for testing / low criticality: approvals, dependencies, recovery and technical prerequisites."
-S08,S3.9,C2,enable_s3_server_access_logging,L1,Auto-fix,Configuration-only baseline: recognised failed control and matching action; operational safety is unknown.
+S08,S3.9,C2,enable_s3_server_access_logging,L1,Auto-fix,Configuration-only baseline
 S08,S3.9,C2,enable_s3_server_access_logging,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites."
 S08,S3.9,C2,enable_s3_server_access_logging,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites."
-S09,S3.9,C3,enable_s3_server_access_logging,L1,Auto-fix,Configuration-only baseline: recognised failed control and matching action; operational safety is unknown.
+S09,S3.9,C3,enable_s3_server_access_logging,L1,Auto-fix,Configuration-only baseline
 S09,S3.9,C3,enable_s3_server_access_logging,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites."
 S09,S3.9,C3,enable_s3_server_access_logging,CAVR,Guided-fix,Vendor dependency needs coordination: vendor_controls_logging_configuration.
-S10,S3.9,C4,enable_s3_server_access_logging,L1,Auto-fix,Configuration-only baseline: recognised failed control and matching action; operational safety is unknown.
+S10,S3.9,C4,enable_s3_server_access_logging,L1,Auto-fix,Configuration-only baseline
 S10,S3.9,C4,enable_s3_server_access_logging,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites."
 S10,S3.9,C4,enable_s3_server_access_logging,CAVR,Alert-only,The proposed configuration is not vendor-supported; no validated alternative exists.
-S11,S3.9,C5,enable_s3_server_access_logging,L1,Auto-fix,Configuration-only baseline: recognised failed control and matching action; operational safety is unknown.
+S11,S3.9,C5,enable_s3_server_access_logging,L1,Auto-fix,Configuration-only baseline
 S11,S3.9,C5,enable_s3_server_access_logging,L2,Alert-only,Business criticality is missing or unrecognised.
 S11,S3.9,C5,enable_s3_server_access_logging,CAVR,Alert-only,Business criticality is missing or unrecognised.
-S12,S3.9,C6,enable_s3_server_access_logging,L1,Auto-fix,Configuration-only baseline: recognised failed control and matching action; operational safety is unknown.
+S12,S3.9,C6,enable_s3_server_access_logging,L1,Auto-fix,Configuration-only baseline
 S12,S3.9,C6,enable_s3_server_access_logging,L2,Guided-fix,Change preparation needed: change_approved.
 S12,S3.9,C6,enable_s3_server_access_logging,CAVR,Guided-fix,Primary action is not approved; plan vendor-approved alternative: use_approved_access_audit_pipeline_as_compensating_control. This is a compensating action and does not necessarily clear the original AWS control.
-S13,EC2.19,C1,restrict_unrestricted_security_group_ingress,L1,Auto-fix,Configuration-only baseline: recognised failed control and matching action; operational safety is unknown.
+S13,EC2.19,C1,restrict_unrestricted_security_group_ingress,L1,Auto-fix,Configuration-only baseline
 S13,EC2.19,C1,restrict_unrestricted_security_group_ingress,L2,Auto-fix,"Generic readiness confirmed for testing / low criticality: approvals, dependencies, recovery and technical prerequisites."
 S13,EC2.19,C1,restrict_unrestricted_security_group_ingress,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for testing / low criticality: approvals, dependencies, recovery and technical prerequisites."
-S14,EC2.19,C2,restrict_unrestricted_security_group_ingress,L1,Auto-fix,Configuration-only baseline: recognised failed control and matching action; operational safety is unknown.
+S14,EC2.19,C2,restrict_unrestricted_security_group_ingress,L1,Auto-fix,Configuration-only baseline
 S14,EC2.19,C2,restrict_unrestricted_security_group_ingress,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites."
 S14,EC2.19,C2,restrict_unrestricted_security_group_ingress,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites."
-S15,EC2.19,C3,restrict_unrestricted_security_group_ingress,L1,Auto-fix,Configuration-only baseline: recognised failed control and matching action; operational safety is unknown.
+S15,EC2.19,C3,restrict_unrestricted_security_group_ingress,L1,Auto-fix,Configuration-only baseline
 S15,EC2.19,C3,restrict_unrestricted_security_group_ingress,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites."
 S15,EC2.19,C3,restrict_unrestricted_security_group_ingress,CAVR,Guided-fix,Vendor dependency needs coordination: vendor_remote_access_required.
-S16,EC2.19,C4,restrict_unrestricted_security_group_ingress,L1,Auto-fix,Configuration-only baseline: recognised failed control and matching action; operational safety is unknown.
+S16,EC2.19,C4,restrict_unrestricted_security_group_ingress,L1,Auto-fix,Configuration-only baseline
 S16,EC2.19,C4,restrict_unrestricted_security_group_ingress,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites."
 S16,EC2.19,C4,restrict_unrestricted_security_group_ingress,CAVR,Alert-only,The proposed configuration is not vendor-supported; no validated alternative exists.
-S17,EC2.19,C5,restrict_unrestricted_security_group_ingress,L1,Auto-fix,Configuration-only baseline: recognised failed control and matching action; operational safety is unknown.
+S17,EC2.19,C5,restrict_unrestricted_security_group_ingress,L1,Auto-fix,Configuration-only baseline
 S17,EC2.19,C5,restrict_unrestricted_security_group_ingress,L2,Alert-only,Business criticality is missing or unrecognised.
 S17,EC2.19,C5,restrict_unrestricted_security_group_ingress,CAVR,Alert-only,Business criticality is missing or unrecognised.
-S18,EC2.19,C6,restrict_unrestricted_security_group_ingress,L1,Auto-fix,Configuration-only baseline: recognised failed control and matching action; operational safety is unknown.
+S18,EC2.19,C6,restrict_unrestricted_security_group_ingress,L1,Auto-fix,Configuration-only baseline
 S18,EC2.19,C6,restrict_unrestricted_security_group_ingress,L2,Guided-fix,Change preparation needed: change_approved.
 S18,EC2.19,C6,restrict_unrestricted_security_group_ingress,CAVR,Guided-fix,Primary action is not approved; plan vendor-approved alternative: prepare_vpn_or_bastion_access_before_removing_public_ssh_rule. This is a compensating action and does not necessarily clear the original AWS control.
 S19,EC2.3,C1,migrate_to_encrypted_ebs_volume,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).
@@ -89,21 +89,21 @@ S29,IAM.5,C5,enable_iam_user_mfa,CAVR,Alert-only,Business criticality is missing
 S30,IAM.5,C6,enable_iam_user_mfa,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).
 S30,IAM.5,C6,enable_iam_user_mfa,L2,Guided-fix,Change preparation needed: change_approved.
 S30,IAM.5,C6,enable_iam_user_mfa,CAVR,Guided-fix,Primary action is not approved; plan vendor-approved alternative: replace_console_sign_in_with_approved_federated_mfa_and_remove_unneeded_console_access. This is a compensating action and does not necessarily clear the original AWS control.
-S31,RDS.2,C1,disable_rds_public_access,L1,Auto-fix,Configuration-only baseline: recognised failed control and matching action; operational safety is unknown.
+S31,RDS.2,C1,disable_rds_public_access,L1,Auto-fix,Configuration-only baseline
 S31,RDS.2,C1,disable_rds_public_access,L2,Auto-fix,"Generic readiness confirmed for testing / low criticality: approvals, dependencies, recovery and technical prerequisites."
 S31,RDS.2,C1,disable_rds_public_access,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for testing / low criticality: approvals, dependencies, recovery and technical prerequisites."
-S32,RDS.2,C2,disable_rds_public_access,L1,Auto-fix,Configuration-only baseline: recognised failed control and matching action; operational safety is unknown.
+S32,RDS.2,C2,disable_rds_public_access,L1,Auto-fix,Configuration-only baseline
 S32,RDS.2,C2,disable_rds_public_access,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites."
 S32,RDS.2,C2,disable_rds_public_access,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites."
-S33,RDS.2,C3,disable_rds_public_access,L1,Auto-fix,Configuration-only baseline: recognised failed control and matching action; operational safety is unknown.
+S33,RDS.2,C3,disable_rds_public_access,L1,Auto-fix,Configuration-only baseline
 S33,RDS.2,C3,disable_rds_public_access,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites."
 S33,RDS.2,C3,disable_rds_public_access,CAVR,Guided-fix,Vendor dependency needs coordination: vendor_requires_public_database_endpoint.
-S34,RDS.2,C4,disable_rds_public_access,L1,Auto-fix,Configuration-only baseline: recognised failed control and matching action; operational safety is unknown.
+S34,RDS.2,C4,disable_rds_public_access,L1,Auto-fix,Configuration-only baseline
 S34,RDS.2,C4,disable_rds_public_access,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites."
 S34,RDS.2,C4,disable_rds_public_access,CAVR,Alert-only,The proposed configuration is not vendor-supported; no validated alternative exists.
-S35,RDS.2,C5,disable_rds_public_access,L1,Auto-fix,Configuration-only baseline: recognised failed control and matching action; operational safety is unknown.
+S35,RDS.2,C5,disable_rds_public_access,L1,Auto-fix,Configuration-only baseline
 S35,RDS.2,C5,disable_rds_public_access,L2,Alert-only,Business criticality is missing or unrecognised.
 S35,RDS.2,C5,disable_rds_public_access,CAVR,Alert-only,Business criticality is missing or unrecognised.
-S36,RDS.2,C6,disable_rds_public_access,L1,Auto-fix,Configuration-only baseline: recognised failed control and matching action; operational safety is unknown.
+S36,RDS.2,C6,disable_rds_public_access,L1,Auto-fix,Configuration-only baseline
 S36,RDS.2,C6,disable_rds_public_access,L2,Guided-fix,Change preparation needed: change_approved.
 S36,RDS.2,C6,disable_rds_public_access,CAVR,Guided-fix,Primary action is not approved; plan vendor-approved alternative: restrict_ingress_to_approved_sources_while_private_database_connectivity_is_prepared. This is a compensating action and does not necessarily clear the original AWS control.

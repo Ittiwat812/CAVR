@@ -4,6 +4,7 @@ from policy import result
 
 # COTS constraints are explicitly checked; they are not inferred from AWS JSON.
 # These examples identify dependencies requiring coordination, not final labels.
+# Special dependency for each control
 REQUIRES_REVIEW = {
     "S3.8": ("vendor_requires_public_bucket_access",),
     "S3.9": ("vendor_controls_logging_configuration",),
@@ -13,7 +14,6 @@ REQUIRES_REVIEW = {
     "RDS.2": ("vendor_requires_public_database_endpoint",),
 }
 
-
 def run_cavr(finding: dict, proposed_action: str,
              general_context: dict, cots_context: dict) -> dict:
 
@@ -22,7 +22,7 @@ def run_cavr(finding: dict, proposed_action: str,
     if generic["decision"] == "Alert-only":
         return generic
 
-    # Analyse COTS Constraints
+    # Case 1 : Check COTS Context is clear or not
     if not isinstance(cots_context, dict):
         return result("Alert-only", "COTS operational context is absent.")
     if cots_context.get("cots_information_complete") is not True:
@@ -30,6 +30,8 @@ def run_cavr(finding: dict, proposed_action: str,
     dep = cots_context.get("vendor_dependency_present")
     if dep is None:
         return result("Alert-only", "Vendor dependency status is unknown.")
+
+    # Case 2 : Check for Alternative Remediation
     alternative = cots_context.get("alternative_remediation") or {}
     if alternative.get("available") is True:
         if alternative.get("vendor_approved") is True and alternative.get("method"):
@@ -38,23 +40,36 @@ def run_cavr(finding: dict, proposed_action: str,
             return result("Guided-fix", "Primary action is not approved; plan vendor-approved alternative: "
                           + str(alternative["method"]) + "." + suffix)
         return result("Alert-only", "Alternative action is available but lacks confirmed vendor approval.")
+
+    # Case 3 : Check for Vendor Support
     supported = cots_context.get("vendor_supported_configuration")
     if supported is False:
         return result("Alert-only", "The proposed configuration is not vendor-supported; no validated alternative exists.")
     if supported is None and dep is not True:
         return result("Alert-only", "Vendor support for the proposed change is unknown.")
+
+    
     constraints = cots_context.get("constraints") or {}
+
+    # Case 4 : Check every Constranint with the Control
     for condition in REQUIRES_REVIEW.get(finding["control_id"], ()):
-        if constraints.get(condition) is True:
-            if cots_context.get("vendor_integration_validated") is not True:
+        if constraints.get(condition) is True: # Check for condition if something is True Check Vendor Validated
+            if cots_context.get("vendor_integration_validated") is not True: # if Vendor is not validate return Guided-fix
                 return result("Guided-fix", f"Vendor dependency needs coordination: {condition}.")
+            
+    # Case 5 : Dependency is True but Vendor Integraton is False       
     if dep is True and cots_context.get("vendor_integration_validated") is not True:
         return result("Guided-fix", "Vendor integration must be checked before direct remediation.")
+
+    # Case 6 : Check Operational Requirement met
     if cots_context.get("operational_requirements_met") is False:
         return result("Guided-fix", "COTS operational requirements need review.")
     if cots_context.get("operational_requirements_met") is None:
         return result("Guided-fix" if dep is True else "Alert-only",
                       "COTS operational requirements are not confirmed.")
+    
+    # Case 7 : Vendor Compatibility cannot defined
     if supported is None:
         return result("Guided-fix", "Vendor compatibility is not confirmed.")
     return result(generic["decision"], "COTS constraints checked. " + generic["reason"])
+

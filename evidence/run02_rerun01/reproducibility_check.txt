@@ -1,3 +1,0 @@
-results/predictions.csv: OK
-results/metrics.csv: OK
-results/comparisons.csv: OK

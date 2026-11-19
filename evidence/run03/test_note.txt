@@ -1,0 +1,9 @@
+1. Test unsupported changes COTS context for CAVR -> L1,L2 still the same while CAVR need to be change to alert-only
+2. Test incomplete/unclear COTS context for CAVR -> L1,L2 still the same while CAVR need to be change to alert-only
+3. Test Generic-context -> L1 still the same while L2,CAVR need to be change to alert-only
+4. Test Unsupported changes -> L1,L2 and CAVR need to be change to alert-only
+
+Rules-based Test Result
+COTS context is working.
+Generic-context is working.
+Configuration-only is working.
