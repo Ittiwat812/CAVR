@@ -27,7 +27,7 @@ FIELDS = [
 ]
 
 RUN03_OUTPUT = ROOT / "results" / "context_sensitivity_comparison.csv"
-RUN04_DIR = ROOT / "evidence" / "run04"
+RUN04_DIR = ROOT / "evidence" / "test04"
 RUN04_SCENARIOS = RUN04_DIR / "scenarios" / "unseen_scenarios.yaml"
 
 EXPECTED_CONTROLS = {
@@ -243,6 +243,8 @@ def run_context_sensitivity():
 
             # These assertions match the intended behaviours in the original
             # Round 03 unit tests, without requiring a second entry point.
+
+            # Test 1 : unsupported changes COTS context
             if test_name == "cots_unsupported_changes_only_cavr":
                 passed = (
                     b["L1"] == a["L1"]
@@ -250,19 +252,25 @@ def run_context_sensitivity():
                     and b["CAVR"] != "Alert-only"
                     and a["CAVR"] == "Alert-only"
                 )
+
+            # Test 2 : Incomplete/unclear COTS context
             elif test_name == "incomplete_cots_context_blocks_cavr_only":
                 passed = (
                     b["L1"] == a["L1"]
                     and b["L2"] == a["L2"]
                     and a["CAVR"] == "Alert-only"
                 )
+
+            # Test 3 : Generic-context   
             elif test_name == "missing_generic_approval_does_not_change_l1":
                 passed = (
                     b["L1"] == a["L1"]
                     and a["L2"] == "Alert-only"
                     and a["CAVR"] == "Alert-only"
                 )
-            else:
+
+            # Test 4 : Unspported Changes
+            else: 
                 passed = all(decision == "Alert-only" for decision in a.values())
 
             rows.append({

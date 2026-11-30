@@ -20,6 +20,6 @@ def run_l1(finding: dict, proposed_action: str) -> dict:
     
     # Case 2: Check the actions that require manual
     if control in MANUAL_REQUIREMENTS:
-        return result("Guided-fix", "Action normally needs a human step (EBS cutover or MFA enrolment).")
+        return result("Guided-fix", "Action normally needs a human step (EBS cutover or MFA enrolment).") ## Try to linked it on ex ISO 27002
     # Case 3: Auto-fix
     return result("Auto-fix", "Configuration-only baseline")

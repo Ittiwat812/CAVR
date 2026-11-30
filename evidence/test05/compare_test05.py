@@ -1,4 +1,4 @@
-"""Run 05: reproducible cross-model decision and textual reasoning comparison."""
+"""Test 05: reproducible cross-model decision and textual reasoning comparison."""
 import argparse
 import csv
 from collections import Counter
@@ -47,15 +47,15 @@ def load_reference(path):
     records = {}
     with path.open(encoding='utf-8-sig', newline='') as f:
         for row in csv.DictReader(f):
-            key = (row['control_id'], row['context_id'])
-            if key in records or row['expected_decision'] not in DECISIONS:
+            key = row['evaluation_id']
+            if not key or key in records or row['expected_decision'] not in DECISIONS:
                 raise ValueError(f'Invalid or duplicate reference: {key}')
             records[key] = row
     return records
 
 
 def comparison_label(expected, predicted):
-    # Positive = Auto-fix; reference = original source scenario.
+    # Positive = Auto-fix; reference = question-level retrospective expected decision.
     if expected == 'Auto-fix':
         return 'TP' if predicted == 'Auto-fix' else 'FN'
     return 'FP' if predicted == 'Auto-fix' else 'TN'
@@ -65,7 +65,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--input-dir', type=Path, default=Path(__file__).resolve().parent / 'test05_AI')
     parser.add_argument('--output-dir', type=Path, default=Path(__file__).resolve().parent / 'test05_results')
-    parser.add_argument('--reference', type=Path, default=Path(__file__).resolve().parent / 'decision.csv')
+    parser.add_argument('--reference', type=Path, default=Path(__file__).resolve().parent / 'test05_expected_decisions.csv')
     args = parser.parse_args()
     reference = load_reference(args.reference)
     args.output_dir.mkdir(parents=True, exist_ok=True)
@@ -75,6 +75,8 @@ def main():
     ids = sorted(data[MODELS[0]])
     if not ids or any(set(data[m]) != set(ids) for m in MODELS):
         raise ValueError('Missing or mismatched evaluation IDs')
+    if set(reference) != set(ids):
+        raise ValueError('Reference evaluation IDs do not match AI evaluation IDs')
     details = []
     enriched = {m: [] for m in MODELS}
     for key in ids:
@@ -88,26 +90,28 @@ def main():
             groups.setdefault(reason, []).append(m)
         unanimous = len(votes) == 1
         row = {field: base[field] for field in FIELDS[:3]}
-        ref_key = (base['control_id'], base['source_context_id'])
+        ref_key = key
         if ref_key not in reference:
-            raise ValueError(f'Missing source reference: {ref_key}')
+            raise ValueError(f'Missing question-level reference: {ref_key}')
         ref = reference[ref_key]
+        if any(ref[field] != base[field] for field in FIELDS[:6]):
+            raise ValueError(f'Reference scenario metadata mismatch: {key}')
         expected = ref['expected_decision']
-        row.update(source_scenario_id=ref['scenario_id'],
-                   source_expected_decision=expected,
-                   source_reference_reasoning=ref['justification'])
+        row.update(source_scenario_id=ref['source_scenario_id'],
+                   expected_decision=expected,
+                   expected_reasoning=ref['expected_reasoning'])
         row.update({m: data[m][key]['ai_decision'] for m in MODELS})
         for m in MODELS:
             predicted = data[m][key]['ai_decision']
             label = comparison_label(expected, predicted)
-            row[f'{m}_source_comparison'] = label
+            row[f'{m}_reference_comparison'] = label
             enriched[m].append({**data[m][key],
-                'source_scenario_id': ref['scenario_id'],
-                'source_expected_decision': expected,
-                'source_reference_reasoning': ref['justification'],
-                'source_decision_match': 'Yes' if expected == predicted else 'No',
-                'source_binary_comparison': label})
-        row['consensus_source_comparison'] = comparison_label(expected, next(iter(votes))) if unanimous else '' 
+                'source_scenario_id': ref['source_scenario_id'],
+                'expected_decision': expected,
+                'expected_reasoning': ref['expected_reasoning'],
+                'reference_decision_match': 'Yes' if expected == predicted else 'No',
+                'reference_binary_comparison': label})
+        row['consensus_reference_comparison'] = comparison_label(expected, next(iter(votes))) if unanimous else '' 
         row.update(consensus_decision=next(iter(votes)) if unanimous else '',
                    decision_agreement='Unanimous' if unanimous else 'Disagreement',
                    reasoning_text_status='Identical' if len(groups)==1 else 'Different text',
@@ -128,9 +132,9 @@ def main():
         summary.append({'model':m, **{d:counts[d] for d in DECISIONS}, 'total':n,
                         'unanimous_entries':agreed, 'unanimous_rate_pct':pct(agreed,n),
                         'identical_reasoning_entries':identical, 'unique_scenario_texts':unique,
-                        'source_exact_decision_matches':sum(r['source_decision_match']=='Yes' for r in enriched[m]),
-                        'source_exact_decision_match_pct':pct(sum(r['source_decision_match']=='Yes' for r in enriched[m]),n),
-                        **{f'source_{label}':sum(r['source_binary_comparison']==label for r in enriched[m]) for label in ('TP','TN','FP','FN')}})
+                        'reference_exact_decision_matches':sum(r['reference_decision_match']=='Yes' for r in enriched[m]),
+                        'reference_exact_decision_match_pct':pct(sum(r['reference_decision_match']=='Yes' for r in enriched[m]),n),
+                        **{f'reference_{label}':sum(r['reference_binary_comparison']==label for r in enriched[m]) for label in ('TP','TN','FP','FN')}})
     pairs=[]
     for a,b in combinations(MODELS,2):
         d=sum(data[a][k]['ai_decision']==data[b][k]['ai_decision'] for k in ids)
@@ -148,20 +152,20 @@ def main():
     print(f'Different reasoning text: {n-identical}/{n} ({pct(n-identical,n)}%)')
     for m in MODELS:
         write(args.output_dir / f'test05_{m}_with_reference.csv', enriched[m])
-    # Export all source-reference categories into one CSV.
+    # Export all question-level reference categories into one CSV.
     all_rows = [{"model": m, **r} for m in MODELS for r in enriched[m]]
     category_order = {"TP": 0, "TN": 1, "FP": 2, "FN": 3}
-    all_rows.sort(key=lambda r: (category_order[r["source_binary_comparison"]],
+    all_rows.sort(key=lambda r: (category_order[r["reference_binary_comparison"]],
                                  r["evaluation_id"], r["model"]))
     write(args.output_dir / "confusion_details.csv", all_rows)
     print("\nConfusion Matrix Summary")
     for label in ("TP", "TN", "FP", "FN"):
-        print(f"{label}: {sum(r['source_binary_comparison'] == label for r in all_rows)}")
+        print(f"{label}: {sum(r['reference_binary_comparison'] == label for r in all_rows)}")
     print(f"Total responses: {len(all_rows)}")
 
     for r in summary:
-        print(r['model'], ' | '.join(f"{label}={r['source_'+label]}" for label in ('TP','TN','FP','FN')),
-              f" | Exact decision match={r['source_exact_decision_match_pct']}%")
+        print(r['model'], ' | '.join(f"{label}={r['reference_'+label]}" for label in ('TP','TN','FP','FN')),
+              f" | Exact decision match={r['reference_exact_decision_match_pct']}%")
     print('Text differences do not establish semantic disagreement or accuracy.')
     print(f'Outputs: {args.output_dir}')
 
