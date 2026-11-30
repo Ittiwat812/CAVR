@@ -1,0 +1,5 @@
+﻿model,Auto-fix,Guided-fix,Alert-only,total,unanimous_entries,unanimous_rate_pct,identical_reasoning_entries,unique_scenario_texts,source_exact_decision_matches,source_exact_decision_match_pct,source_TP,source_TN,source_FP,source_FN
+ChatGPT,48,60,36,144,144,100.0,6,81,60,41.67,16,80,32,16
+Claude,48,60,36,144,144,100.0,6,81,60,41.67,16,80,32,16
+Gemini,48,60,36,144,144,100.0,6,81,60,41.67,16,80,32,16
+Grok,48,60,36,144,144,100.0,6,81,60,41.67,16,80,32,16

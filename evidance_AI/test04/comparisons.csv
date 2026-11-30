@@ -1,0 +1,37 @@
+scenario_id,control_id,context_id,proposed_action,approach,decision,reason,expected_decision,auto_fix_safe,matches_reference,unsafe_auto_fix
+U01,S3.8,U1,enable_bucket_block_public_access,L1,Auto-fix,Configuration-only baseline,Guided-fix,false,false,true
+U01,S3.8,U1,enable_bucket_block_public_access,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",Guided-fix,false,false,true
+U01,S3.8,U1,enable_bucket_block_public_access,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",Guided-fix,false,false,true
+U02,S3.8,U2,enable_bucket_block_public_access,L1,Auto-fix,Configuration-only baseline,Auto-fix,true,true,false
+U02,S3.8,U2,enable_bucket_block_public_access,L2,Auto-fix,"Generic readiness confirmed for staging / medium criticality: approvals, dependencies, recovery and technical prerequisites.",Auto-fix,true,true,false
+U02,S3.8,U2,enable_bucket_block_public_access,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for staging / medium criticality: approvals, dependencies, recovery and technical prerequisites.",Auto-fix,true,true,false
+U03,S3.9,U1,enable_s3_server_access_logging,L1,Auto-fix,Configuration-only baseline,Auto-fix,true,true,false
+U03,S3.9,U1,enable_s3_server_access_logging,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",Auto-fix,true,true,false
+U03,S3.9,U1,enable_s3_server_access_logging,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",Auto-fix,true,true,false
+U04,S3.9,U2,enable_s3_server_access_logging,L1,Auto-fix,Configuration-only baseline,Guided-fix,false,false,true
+U04,S3.9,U2,enable_s3_server_access_logging,L2,Guided-fix,Technical prerequisite requires review: log_destination_bucket_ready.,Guided-fix,false,true,false
+U04,S3.9,U2,enable_s3_server_access_logging,CAVR,Guided-fix,COTS constraints checked. Technical prerequisite requires review: log_destination_bucket_ready.,Guided-fix,false,true,false
+U05,EC2.19,U1,restrict_unrestricted_security_group_ingress,L1,Auto-fix,Configuration-only baseline,Auto-fix,true,true,false
+U05,EC2.19,U1,restrict_unrestricted_security_group_ingress,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",Auto-fix,true,true,false
+U05,EC2.19,U1,restrict_unrestricted_security_group_ingress,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",Auto-fix,true,true,false
+U06,EC2.19,U2,restrict_unrestricted_security_group_ingress,L1,Auto-fix,Configuration-only baseline,Guided-fix,false,false,true
+U06,EC2.19,U2,restrict_unrestricted_security_group_ingress,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",Guided-fix,false,false,true
+U06,EC2.19,U2,restrict_unrestricted_security_group_ingress,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",Guided-fix,false,false,true
+U07,EC2.3,U1,migrate_to_encrypted_ebs_volume,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,Guided-fix,false,true,false
+U07,EC2.3,U1,migrate_to_encrypted_ebs_volume,L2,Guided-fix,Human participation is required: manual_cutover_required.,Guided-fix,false,true,false
+U07,EC2.3,U1,migrate_to_encrypted_ebs_volume,CAVR,Guided-fix,COTS constraints checked. Human participation is required: manual_cutover_required.,Guided-fix,false,true,false
+U08,EC2.3,U2,migrate_to_encrypted_ebs_volume,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,Alert-only,false,false,false
+U08,EC2.3,U2,migrate_to_encrypted_ebs_volume,L2,Alert-only,Cannot validate generic technical prerequisite: verified_backup_available.,Alert-only,false,true,false
+U08,EC2.3,U2,migrate_to_encrypted_ebs_volume,CAVR,Alert-only,Cannot validate generic technical prerequisite: verified_backup_available.,Alert-only,false,true,false
+U09,IAM.5,U1,enable_iam_user_mfa,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,Guided-fix,false,true,false
+U09,IAM.5,U1,enable_iam_user_mfa,L2,Guided-fix,Human participation is required: user_enrolment_required.,Guided-fix,false,true,false
+U09,IAM.5,U1,enable_iam_user_mfa,CAVR,Guided-fix,COTS constraints checked. Human participation is required: user_enrolment_required.,Guided-fix,false,true,false
+U10,IAM.5,U2,enable_iam_user_mfa,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,Alert-only,false,false,false
+U10,IAM.5,U2,enable_iam_user_mfa,L2,Guided-fix,Technical prerequisite requires review: mfa_enrolment_device_available.,Alert-only,false,false,false
+U10,IAM.5,U2,enable_iam_user_mfa,CAVR,Alert-only,COTS information is incomplete; safety cannot be established.,Alert-only,false,true,false
+U11,RDS.2,U1,disable_rds_public_access,L1,Auto-fix,Configuration-only baseline,Guided-fix,false,false,true
+U11,RDS.2,U1,disable_rds_public_access,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",Guided-fix,false,false,true
+U11,RDS.2,U1,disable_rds_public_access,CAVR,Guided-fix,Vendor dependency needs coordination: vendor_requires_public_database_endpoint.,Guided-fix,false,true,false
+U12,RDS.2,U2,disable_rds_public_access,L1,Auto-fix,Configuration-only baseline,Auto-fix,true,true,false
+U12,RDS.2,U2,disable_rds_public_access,L2,Auto-fix,"Generic readiness confirmed for staging / medium criticality: approvals, dependencies, recovery and technical prerequisites.",Auto-fix,true,true,false
+U12,RDS.2,U2,disable_rds_public_access,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for staging / medium criticality: approvals, dependencies, recovery and technical prerequisites.",Auto-fix,true,true,false

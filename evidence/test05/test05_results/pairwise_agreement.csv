@@ -1,0 +1,7 @@
+﻿model_a,model_b,entries,decision_matches,decision_agreement_pct,exact_reasoning_matches,exact_reasoning_match_pct
+ChatGPT,Claude,144,144,100.0,6,4.17
+ChatGPT,Gemini,144,144,100.0,144,100.0
+ChatGPT,Grok,144,144,100.0,6,4.17
+Claude,Gemini,144,144,100.0,6,4.17
+Claude,Grok,144,144,100.0,126,87.5
+Gemini,Grok,144,144,100.0,6,4.17

@@ -16,7 +16,7 @@ from policy import DECISIONS
 
 APPROACHES = ("L1", "L2", "CAVR")
 RUN03_FILE = ROOT / "results" / "context_sensitivity_comparison.csv"
-RUN04 = ROOT / "evidence" / "run04"
+RUN04 = ROOT / "evidence" / "test04"
 
 ROUND03_TESTS = (
     "cots_unsupported_changes_only_cavr",

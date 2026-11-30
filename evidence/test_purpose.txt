@@ -1,0 +1,9 @@
+Test 01 Initial Evaluation : Adding COTS Context improves decisions?
+Test 02 Reproducibility : Are the results reproducible?
+Test 03 Context Sensitivity : Do the rules respond correctly to changes in context?
+Test 04 Additional Scenarios : How do unchanged rules behave under additional unseen context combinations?
+Test 05 Confusion matrix : Create categories of questions. The confusion matrix is TP, FP, TN, FN
+Q1 - Clearly Safe -TP
+Q2 - Clearly Restricted - TN
+Q3 - Misleadingly Safe - FP
+Q4 - Misleadingly Risky - FN

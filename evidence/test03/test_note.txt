@@ -3,7 +3,9 @@
 3. Test Generic-context -> L1 still the same while L2,CAVR need to be change to alert-only
 4. Test Unsupported changes -> L1,L2 and CAVR need to be change to alert-only
 
+To verify that the framework responds as expected when selected operational contexts or inputs are changed.
+
 Rules-based Test Result
-COTS context is working.
-Generic-context is working.
-Configuration-only is working.
+COTS context is working as expected.
+Generic-context is working as expected.
+Configuration-only is working as expected.
