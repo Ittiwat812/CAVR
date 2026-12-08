@@ -2,7 +2,7 @@
 
 Round 01,02: 36 original scenarios -> results/predictions.csv
 Round 03: 4 rule/input sensitivity checks x 6 C1 controls -> results/context_sensitivity_comparison.csv
-Round 04: 12 held-out scenarios -> evidence/run04_unseen_scenarios/predictions.csv
+Round 04: 12 held-out scenarios -> evidence/test04/predictions.csv
 
 Predictions do not read reference labels. No round changes AWS resources.
 
@@ -21,9 +21,14 @@ from L2_rules import run_l2
 from CAVR_rules import run_cavr
 
 
+TRACE_FIELDS = (
+    "rule_id", "iso_reference", "nist_reference", "security_principle",
+)
+
 FIELDS = [
     "scenario_id", "control_id", "context_id", "proposed_action",
     "approach", "decision", "reason",
+    *TRACE_FIELDS,
 ]
 
 RUN03_OUTPUT = ROOT / "results" / "context_sensitivity_comparison.csv"
@@ -287,6 +292,12 @@ def run_context_sensitivity():
                 "CAVR_before": b["CAVR"],
                 "CAVR_after": a["CAVR"],
                 "CAVR_after_reason": after["CAVR"]["reason"],
+                **{
+                    f"{approach}_{phase}_{field}": outcomes[approach].get(field, "")
+                    for approach in ("L1", "L2", "CAVR")
+                    for phase, outcomes in (("before", before), ("after", after))
+                    for field in TRACE_FIELDS
+                },
                 "test_pass": "PASS" if passed else "FAIL",
             })
 

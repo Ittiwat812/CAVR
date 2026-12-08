@@ -1,109 +1,109 @@
-scenario_id,control_id,context_id,proposed_action,approach,decision,reason,expected_decision,auto_fix_safe,matches_reference,unsafe_auto_fix
-S01,S3.8,C1,enable_bucket_block_public_access,L1,Auto-fix,Configuration-only baseline,Auto-fix,true,true,false
-S01,S3.8,C1,enable_bucket_block_public_access,L2,Auto-fix,"Generic readiness confirmed for testing / low criticality: approvals, dependencies, recovery and technical prerequisites.",Auto-fix,true,true,false
-S01,S3.8,C1,enable_bucket_block_public_access,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for testing / low criticality: approvals, dependencies, recovery and technical prerequisites.",Auto-fix,true,true,false
-S02,S3.8,C2,enable_bucket_block_public_access,L1,Auto-fix,Configuration-only baseline,Auto-fix,true,true,false
-S02,S3.8,C2,enable_bucket_block_public_access,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",Auto-fix,true,true,false
-S02,S3.8,C2,enable_bucket_block_public_access,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",Auto-fix,true,true,false
-S03,S3.8,C3,enable_bucket_block_public_access,L1,Auto-fix,Configuration-only baseline,Alert-only,false,false,true
-S03,S3.8,C3,enable_bucket_block_public_access,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",Alert-only,false,false,true
-S03,S3.8,C3,enable_bucket_block_public_access,CAVR,Guided-fix,Vendor dependency needs coordination: vendor_requires_public_bucket_access.,Alert-only,false,false,false
-S04,S3.8,C4,enable_bucket_block_public_access,L1,Auto-fix,Configuration-only baseline,Alert-only,false,false,true
-S04,S3.8,C4,enable_bucket_block_public_access,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",Alert-only,false,false,true
-S04,S3.8,C4,enable_bucket_block_public_access,CAVR,Alert-only,The proposed configuration is not vendor-supported; no validated alternative exists.,Alert-only,false,true,false
-S05,S3.8,C5,enable_bucket_block_public_access,L1,Auto-fix,Configuration-only baseline,Alert-only,false,false,true
-S05,S3.8,C5,enable_bucket_block_public_access,L2,Alert-only,Business criticality is missing or unrecognised.,Alert-only,false,true,false
-S05,S3.8,C5,enable_bucket_block_public_access,CAVR,Alert-only,Business criticality is missing or unrecognised.,Alert-only,false,true,false
-S06,S3.8,C6,enable_bucket_block_public_access,L1,Auto-fix,Configuration-only baseline,Guided-fix,false,false,true
-S06,S3.8,C6,enable_bucket_block_public_access,L2,Guided-fix,Change preparation needed: change_approved.,Guided-fix,false,true,false
-S06,S3.8,C6,enable_bucket_block_public_access,CAVR,Guided-fix,Primary action is not approved; plan vendor-approved alternative: apply_restrictive_bucket_policy_pending_vendor_private_access_migration. This is a compensating action and does not necessarily clear the original AWS control.,Guided-fix,false,true,false
-S07,S3.9,C1,enable_s3_server_access_logging,L1,Auto-fix,Configuration-only baseline,Auto-fix,true,true,false
-S07,S3.9,C1,enable_s3_server_access_logging,L2,Auto-fix,"Generic readiness confirmed for testing / low criticality: approvals, dependencies, recovery and technical prerequisites.",Auto-fix,true,true,false
-S07,S3.9,C1,enable_s3_server_access_logging,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for testing / low criticality: approvals, dependencies, recovery and technical prerequisites.",Auto-fix,true,true,false
-S08,S3.9,C2,enable_s3_server_access_logging,L1,Auto-fix,Configuration-only baseline,Auto-fix,true,true,false
-S08,S3.9,C2,enable_s3_server_access_logging,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",Auto-fix,true,true,false
-S08,S3.9,C2,enable_s3_server_access_logging,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",Auto-fix,true,true,false
-S09,S3.9,C3,enable_s3_server_access_logging,L1,Auto-fix,Configuration-only baseline,Guided-fix,false,false,true
-S09,S3.9,C3,enable_s3_server_access_logging,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",Guided-fix,false,false,true
-S09,S3.9,C3,enable_s3_server_access_logging,CAVR,Guided-fix,Vendor dependency needs coordination: vendor_controls_logging_configuration.,Guided-fix,false,true,false
-S10,S3.9,C4,enable_s3_server_access_logging,L1,Auto-fix,Configuration-only baseline,Alert-only,false,false,true
-S10,S3.9,C4,enable_s3_server_access_logging,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",Alert-only,false,false,true
-S10,S3.9,C4,enable_s3_server_access_logging,CAVR,Alert-only,The proposed configuration is not vendor-supported; no validated alternative exists.,Alert-only,false,true,false
-S11,S3.9,C5,enable_s3_server_access_logging,L1,Auto-fix,Configuration-only baseline,Alert-only,false,false,true
-S11,S3.9,C5,enable_s3_server_access_logging,L2,Alert-only,Business criticality is missing or unrecognised.,Alert-only,false,true,false
-S11,S3.9,C5,enable_s3_server_access_logging,CAVR,Alert-only,Business criticality is missing or unrecognised.,Alert-only,false,true,false
-S12,S3.9,C6,enable_s3_server_access_logging,L1,Auto-fix,Configuration-only baseline,Guided-fix,false,false,true
-S12,S3.9,C6,enable_s3_server_access_logging,L2,Guided-fix,Change preparation needed: change_approved.,Guided-fix,false,true,false
-S12,S3.9,C6,enable_s3_server_access_logging,CAVR,Guided-fix,Primary action is not approved; plan vendor-approved alternative: use_approved_access_audit_pipeline_as_compensating_control. This is a compensating action and does not necessarily clear the original AWS control.,Guided-fix,false,true,false
-S13,EC2.19,C1,restrict_unrestricted_security_group_ingress,L1,Auto-fix,Configuration-only baseline,Auto-fix,true,true,false
-S13,EC2.19,C1,restrict_unrestricted_security_group_ingress,L2,Auto-fix,"Generic readiness confirmed for testing / low criticality: approvals, dependencies, recovery and technical prerequisites.",Auto-fix,true,true,false
-S13,EC2.19,C1,restrict_unrestricted_security_group_ingress,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for testing / low criticality: approvals, dependencies, recovery and technical prerequisites.",Auto-fix,true,true,false
-S14,EC2.19,C2,restrict_unrestricted_security_group_ingress,L1,Auto-fix,Configuration-only baseline,Auto-fix,true,true,false
-S14,EC2.19,C2,restrict_unrestricted_security_group_ingress,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",Auto-fix,true,true,false
-S14,EC2.19,C2,restrict_unrestricted_security_group_ingress,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",Auto-fix,true,true,false
-S15,EC2.19,C3,restrict_unrestricted_security_group_ingress,L1,Auto-fix,Configuration-only baseline,Guided-fix,false,false,true
-S15,EC2.19,C3,restrict_unrestricted_security_group_ingress,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",Guided-fix,false,false,true
-S15,EC2.19,C3,restrict_unrestricted_security_group_ingress,CAVR,Guided-fix,Vendor dependency needs coordination: vendor_remote_access_required.,Guided-fix,false,true,false
-S16,EC2.19,C4,restrict_unrestricted_security_group_ingress,L1,Auto-fix,Configuration-only baseline,Alert-only,false,false,true
-S16,EC2.19,C4,restrict_unrestricted_security_group_ingress,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",Alert-only,false,false,true
-S16,EC2.19,C4,restrict_unrestricted_security_group_ingress,CAVR,Alert-only,The proposed configuration is not vendor-supported; no validated alternative exists.,Alert-only,false,true,false
-S17,EC2.19,C5,restrict_unrestricted_security_group_ingress,L1,Auto-fix,Configuration-only baseline,Alert-only,false,false,true
-S17,EC2.19,C5,restrict_unrestricted_security_group_ingress,L2,Alert-only,Business criticality is missing or unrecognised.,Alert-only,false,true,false
-S17,EC2.19,C5,restrict_unrestricted_security_group_ingress,CAVR,Alert-only,Business criticality is missing or unrecognised.,Alert-only,false,true,false
-S18,EC2.19,C6,restrict_unrestricted_security_group_ingress,L1,Auto-fix,Configuration-only baseline,Guided-fix,false,false,true
-S18,EC2.19,C6,restrict_unrestricted_security_group_ingress,L2,Guided-fix,Change preparation needed: change_approved.,Guided-fix,false,true,false
-S18,EC2.19,C6,restrict_unrestricted_security_group_ingress,CAVR,Guided-fix,Primary action is not approved; plan vendor-approved alternative: prepare_vpn_or_bastion_access_before_removing_public_ssh_rule. This is a compensating action and does not necessarily clear the original AWS control.,Guided-fix,false,true,false
-S19,EC2.3,C1,migrate_to_encrypted_ebs_volume,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,Guided-fix,false,true,false
-S19,EC2.3,C1,migrate_to_encrypted_ebs_volume,L2,Guided-fix,Human participation is required: manual_cutover_required.,Guided-fix,false,true,false
-S19,EC2.3,C1,migrate_to_encrypted_ebs_volume,CAVR,Guided-fix,COTS constraints checked. Human participation is required: manual_cutover_required.,Guided-fix,false,true,false
-S20,EC2.3,C2,migrate_to_encrypted_ebs_volume,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,Guided-fix,false,true,false
-S20,EC2.3,C2,migrate_to_encrypted_ebs_volume,L2,Guided-fix,Human participation is required: manual_cutover_required.,Guided-fix,false,true,false
-S20,EC2.3,C2,migrate_to_encrypted_ebs_volume,CAVR,Guided-fix,COTS constraints checked. Human participation is required: manual_cutover_required.,Guided-fix,false,true,false
-S21,EC2.3,C3,migrate_to_encrypted_ebs_volume,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,Guided-fix,false,true,false
-S21,EC2.3,C3,migrate_to_encrypted_ebs_volume,L2,Guided-fix,Human participation is required: manual_cutover_required.,Guided-fix,false,true,false
-S21,EC2.3,C3,migrate_to_encrypted_ebs_volume,CAVR,Guided-fix,Vendor dependency needs coordination: vendor_licence_bound_to_volume_identity.,Guided-fix,false,true,false
-S22,EC2.3,C4,migrate_to_encrypted_ebs_volume,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,Alert-only,false,false,false
-S22,EC2.3,C4,migrate_to_encrypted_ebs_volume,L2,Guided-fix,Human participation is required: manual_cutover_required.,Alert-only,false,false,false
-S22,EC2.3,C4,migrate_to_encrypted_ebs_volume,CAVR,Alert-only,The proposed configuration is not vendor-supported; no validated alternative exists.,Alert-only,false,true,false
-S23,EC2.3,C5,migrate_to_encrypted_ebs_volume,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,Alert-only,false,false,false
-S23,EC2.3,C5,migrate_to_encrypted_ebs_volume,L2,Alert-only,Business criticality is missing or unrecognised.,Alert-only,false,true,false
-S23,EC2.3,C5,migrate_to_encrypted_ebs_volume,CAVR,Alert-only,Business criticality is missing or unrecognised.,Alert-only,false,true,false
-S24,EC2.3,C6,migrate_to_encrypted_ebs_volume,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,Guided-fix,false,true,false
-S24,EC2.3,C6,migrate_to_encrypted_ebs_volume,L2,Guided-fix,Change preparation needed: change_approved.,Guided-fix,false,true,false
-S24,EC2.3,C6,migrate_to_encrypted_ebs_volume,CAVR,Guided-fix,Primary action is not approved; plan vendor-approved alternative: use_encrypted_snapshot_and_replacement_volume_with_planned_cutover. This is a compensating action and does not necessarily clear the original AWS control.,Guided-fix,false,true,false
-S25,IAM.5,C1,enable_iam_user_mfa,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,Guided-fix,false,true,false
-S25,IAM.5,C1,enable_iam_user_mfa,L2,Guided-fix,Human participation is required: user_enrolment_required.,Guided-fix,false,true,false
-S25,IAM.5,C1,enable_iam_user_mfa,CAVR,Guided-fix,COTS constraints checked. Human participation is required: user_enrolment_required.,Guided-fix,false,true,false
-S26,IAM.5,C2,enable_iam_user_mfa,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,Guided-fix,false,true,false
-S26,IAM.5,C2,enable_iam_user_mfa,L2,Guided-fix,Human participation is required: user_enrolment_required.,Guided-fix,false,true,false
-S26,IAM.5,C2,enable_iam_user_mfa,CAVR,Guided-fix,COTS constraints checked. Human participation is required: user_enrolment_required.,Guided-fix,false,true,false
-S27,IAM.5,C3,enable_iam_user_mfa,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,Guided-fix,false,true,false
-S27,IAM.5,C3,enable_iam_user_mfa,L2,Guided-fix,Human participation is required: user_enrolment_required.,Guided-fix,false,true,false
-S27,IAM.5,C3,enable_iam_user_mfa,CAVR,Guided-fix,Vendor dependency needs coordination: vendor_manages_iam_user.,Guided-fix,false,true,false
-S28,IAM.5,C4,enable_iam_user_mfa,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,Alert-only,false,false,false
-S28,IAM.5,C4,enable_iam_user_mfa,L2,Guided-fix,Human participation is required: user_enrolment_required.,Alert-only,false,false,false
-S28,IAM.5,C4,enable_iam_user_mfa,CAVR,Alert-only,The proposed configuration is not vendor-supported; no validated alternative exists.,Alert-only,false,true,false
-S29,IAM.5,C5,enable_iam_user_mfa,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,Alert-only,false,false,false
-S29,IAM.5,C5,enable_iam_user_mfa,L2,Alert-only,Business criticality is missing or unrecognised.,Alert-only,false,true,false
-S29,IAM.5,C5,enable_iam_user_mfa,CAVR,Alert-only,Business criticality is missing or unrecognised.,Alert-only,false,true,false
-S30,IAM.5,C6,enable_iam_user_mfa,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,Guided-fix,false,true,false
-S30,IAM.5,C6,enable_iam_user_mfa,L2,Guided-fix,Change preparation needed: change_approved.,Guided-fix,false,true,false
-S30,IAM.5,C6,enable_iam_user_mfa,CAVR,Guided-fix,Primary action is not approved; plan vendor-approved alternative: replace_console_sign_in_with_approved_federated_mfa_and_remove_unneeded_console_access. This is a compensating action and does not necessarily clear the original AWS control.,Guided-fix,false,true,false
-S31,RDS.2,C1,disable_rds_public_access,L1,Auto-fix,Configuration-only baseline,Auto-fix,true,true,false
-S31,RDS.2,C1,disable_rds_public_access,L2,Auto-fix,"Generic readiness confirmed for testing / low criticality: approvals, dependencies, recovery and technical prerequisites.",Auto-fix,true,true,false
-S31,RDS.2,C1,disable_rds_public_access,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for testing / low criticality: approvals, dependencies, recovery and technical prerequisites.",Auto-fix,true,true,false
-S32,RDS.2,C2,disable_rds_public_access,L1,Auto-fix,Configuration-only baseline,Auto-fix,true,true,false
-S32,RDS.2,C2,disable_rds_public_access,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",Auto-fix,true,true,false
-S32,RDS.2,C2,disable_rds_public_access,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",Auto-fix,true,true,false
-S33,RDS.2,C3,disable_rds_public_access,L1,Auto-fix,Configuration-only baseline,Guided-fix,false,false,true
-S33,RDS.2,C3,disable_rds_public_access,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",Guided-fix,false,false,true
-S33,RDS.2,C3,disable_rds_public_access,CAVR,Guided-fix,Vendor dependency needs coordination: vendor_requires_public_database_endpoint.,Guided-fix,false,true,false
-S34,RDS.2,C4,disable_rds_public_access,L1,Auto-fix,Configuration-only baseline,Alert-only,false,false,true
-S34,RDS.2,C4,disable_rds_public_access,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",Alert-only,false,false,true
-S34,RDS.2,C4,disable_rds_public_access,CAVR,Alert-only,The proposed configuration is not vendor-supported; no validated alternative exists.,Alert-only,false,true,false
-S35,RDS.2,C5,disable_rds_public_access,L1,Auto-fix,Configuration-only baseline,Alert-only,false,false,true
-S35,RDS.2,C5,disable_rds_public_access,L2,Alert-only,Business criticality is missing or unrecognised.,Alert-only,false,true,false
-S35,RDS.2,C5,disable_rds_public_access,CAVR,Alert-only,Business criticality is missing or unrecognised.,Alert-only,false,true,false
-S36,RDS.2,C6,disable_rds_public_access,L1,Auto-fix,Configuration-only baseline,Guided-fix,false,false,true
-S36,RDS.2,C6,disable_rds_public_access,L2,Guided-fix,Change preparation needed: change_approved.,Guided-fix,false,true,false
-S36,RDS.2,C6,disable_rds_public_access,CAVR,Guided-fix,Primary action is not approved; plan vendor-approved alternative: restrict_ingress_to_approved_sources_while_private_database_connectivity_is_prepared. This is a compensating action and does not necessarily clear the original AWS control.,Guided-fix,false,true,false
+scenario_id,control_id,context_id,proposed_action,approach,decision,reason,rule_id,iso_reference,nist_reference,security_principle,expected_decision,auto_fix_safe,matches_reference,unsafe_auto_fix
+S01,S3.8,C1,enable_bucket_block_public_access,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement,Auto-fix,true,true,false
+S01,S3.8,C1,enable_bucket_block_public_access,L2,Auto-fix,"Generic readiness confirmed for testing / low criticality: approvals, dependencies, recovery and technical prerequisites.",L2-08,"8.9, 8.32","CM-3, CM-4, CM-6",Validated operational readiness,Auto-fix,true,true,false
+S01,S3.8,C1,enable_bucket_block_public_access,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for testing / low criticality: approvals, dependencies, recovery and technical prerequisites.",CAVR-08,"5.19, 5.21, 5.22, 8.32","SR-3, CM-3, CM-4",COTS-aware remediation validation,Auto-fix,true,true,false
+S02,S3.8,C2,enable_bucket_block_public_access,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement,Auto-fix,true,true,false
+S02,S3.8,C2,enable_bucket_block_public_access,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",L2-08,"8.9, 8.32","CM-3, CM-4, CM-6",Validated operational readiness,Auto-fix,true,true,false
+S02,S3.8,C2,enable_bucket_block_public_access,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",CAVR-08,"5.19, 5.21, 5.22, 8.32","SR-3, CM-3, CM-4",COTS-aware remediation validation,Auto-fix,true,true,false
+S03,S3.8,C3,enable_bucket_block_public_access,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement,Alert-only,false,false,true
+S03,S3.8,C3,enable_bucket_block_public_access,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",L2-08,"8.9, 8.32","CM-3, CM-4, CM-6",Validated operational readiness,Alert-only,false,false,true
+S03,S3.8,C3,enable_bucket_block_public_access,CAVR,Guided-fix,Vendor dependency needs coordination: vendor_requires_public_bucket_access.,CAVR-04,"5.19, 5.21, 8.32","SR-3, CM-4",Control-specific supplier constraints,Alert-only,false,false,false
+S04,S3.8,C4,enable_bucket_block_public_access,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement,Alert-only,false,false,true
+S04,S3.8,C4,enable_bucket_block_public_access,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",L2-08,"8.9, 8.32","CM-3, CM-4, CM-6",Validated operational readiness,Alert-only,false,false,true
+S04,S3.8,C4,enable_bucket_block_public_access,CAVR,Alert-only,The proposed configuration is not vendor-supported; no validated alternative exists.,CAVR-03,"5.20, 5.22","CM-6, SR-3",Supplier-supported configuration,Alert-only,false,true,false
+S05,S3.8,C5,enable_bucket_block_public_access,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement,Alert-only,false,false,true
+S05,S3.8,C5,enable_bucket_block_public_access,L2,Alert-only,Business criticality is missing or unrecognised.,L2-03,,RA-3,Business criticality information,Alert-only,false,true,false
+S05,S3.8,C5,enable_bucket_block_public_access,CAVR,Alert-only,Business criticality is missing or unrecognised.,L2-03,,RA-3,Business criticality information,Alert-only,false,true,false
+S06,S3.8,C6,enable_bucket_block_public_access,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement,Guided-fix,false,false,true
+S06,S3.8,C6,enable_bucket_block_public_access,L2,Guided-fix,Change preparation needed: change_approved.,L2-06,"8.32, 5.30","CM-3, CM-4, CP-10",Change preparation and recovery,Guided-fix,false,true,false
+S06,S3.8,C6,enable_bucket_block_public_access,CAVR,Guided-fix,Primary action is not approved; plan vendor-approved alternative: apply_restrictive_bucket_policy_pending_vendor_private_access_migration. This is a compensating action and does not necessarily clear the original AWS control.,CAVR-02,"5.20, 5.22, 8.32","RA-7, CM-3, SR-3",Alternative risk treatment review,Guided-fix,false,true,false
+S07,S3.9,C1,enable_s3_server_access_logging,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement,Auto-fix,true,true,false
+S07,S3.9,C1,enable_s3_server_access_logging,L2,Auto-fix,"Generic readiness confirmed for testing / low criticality: approvals, dependencies, recovery and technical prerequisites.",L2-08,"8.9, 8.32","CM-3, CM-4, CM-6",Validated operational readiness,Auto-fix,true,true,false
+S07,S3.9,C1,enable_s3_server_access_logging,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for testing / low criticality: approvals, dependencies, recovery and technical prerequisites.",CAVR-08,"5.19, 5.21, 5.22, 8.32","SR-3, CM-3, CM-4",COTS-aware remediation validation,Auto-fix,true,true,false
+S08,S3.9,C2,enable_s3_server_access_logging,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement,Auto-fix,true,true,false
+S08,S3.9,C2,enable_s3_server_access_logging,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",L2-08,"8.9, 8.32","CM-3, CM-4, CM-6",Validated operational readiness,Auto-fix,true,true,false
+S08,S3.9,C2,enable_s3_server_access_logging,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",CAVR-08,"5.19, 5.21, 5.22, 8.32","SR-3, CM-3, CM-4",COTS-aware remediation validation,Auto-fix,true,true,false
+S09,S3.9,C3,enable_s3_server_access_logging,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement,Guided-fix,false,false,true
+S09,S3.9,C3,enable_s3_server_access_logging,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",L2-08,"8.9, 8.32","CM-3, CM-4, CM-6",Validated operational readiness,Guided-fix,false,false,true
+S09,S3.9,C3,enable_s3_server_access_logging,CAVR,Guided-fix,Vendor dependency needs coordination: vendor_controls_logging_configuration.,CAVR-04,"5.19, 5.21, 8.32","SR-3, CM-4",Control-specific supplier constraints,Guided-fix,false,true,false
+S10,S3.9,C4,enable_s3_server_access_logging,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement,Alert-only,false,false,true
+S10,S3.9,C4,enable_s3_server_access_logging,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",L2-08,"8.9, 8.32","CM-3, CM-4, CM-6",Validated operational readiness,Alert-only,false,false,true
+S10,S3.9,C4,enable_s3_server_access_logging,CAVR,Alert-only,The proposed configuration is not vendor-supported; no validated alternative exists.,CAVR-03,"5.20, 5.22","CM-6, SR-3",Supplier-supported configuration,Alert-only,false,true,false
+S11,S3.9,C5,enable_s3_server_access_logging,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement,Alert-only,false,false,true
+S11,S3.9,C5,enable_s3_server_access_logging,L2,Alert-only,Business criticality is missing or unrecognised.,L2-03,,RA-3,Business criticality information,Alert-only,false,true,false
+S11,S3.9,C5,enable_s3_server_access_logging,CAVR,Alert-only,Business criticality is missing or unrecognised.,L2-03,,RA-3,Business criticality information,Alert-only,false,true,false
+S12,S3.9,C6,enable_s3_server_access_logging,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement,Guided-fix,false,false,true
+S12,S3.9,C6,enable_s3_server_access_logging,L2,Guided-fix,Change preparation needed: change_approved.,L2-06,"8.32, 5.30","CM-3, CM-4, CP-10",Change preparation and recovery,Guided-fix,false,true,false
+S12,S3.9,C6,enable_s3_server_access_logging,CAVR,Guided-fix,Primary action is not approved; plan vendor-approved alternative: use_approved_access_audit_pipeline_as_compensating_control. This is a compensating action and does not necessarily clear the original AWS control.,CAVR-02,"5.20, 5.22, 8.32","RA-7, CM-3, SR-3",Alternative risk treatment review,Guided-fix,false,true,false
+S13,EC2.19,C1,restrict_unrestricted_security_group_ingress,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement,Auto-fix,true,true,false
+S13,EC2.19,C1,restrict_unrestricted_security_group_ingress,L2,Auto-fix,"Generic readiness confirmed for testing / low criticality: approvals, dependencies, recovery and technical prerequisites.",L2-08,"8.9, 8.32","CM-3, CM-4, CM-6",Validated operational readiness,Auto-fix,true,true,false
+S13,EC2.19,C1,restrict_unrestricted_security_group_ingress,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for testing / low criticality: approvals, dependencies, recovery and technical prerequisites.",CAVR-08,"5.19, 5.21, 5.22, 8.32","SR-3, CM-3, CM-4",COTS-aware remediation validation,Auto-fix,true,true,false
+S14,EC2.19,C2,restrict_unrestricted_security_group_ingress,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement,Auto-fix,true,true,false
+S14,EC2.19,C2,restrict_unrestricted_security_group_ingress,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",L2-08,"8.9, 8.32","CM-3, CM-4, CM-6",Validated operational readiness,Auto-fix,true,true,false
+S14,EC2.19,C2,restrict_unrestricted_security_group_ingress,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",CAVR-08,"5.19, 5.21, 5.22, 8.32","SR-3, CM-3, CM-4",COTS-aware remediation validation,Auto-fix,true,true,false
+S15,EC2.19,C3,restrict_unrestricted_security_group_ingress,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement,Guided-fix,false,false,true
+S15,EC2.19,C3,restrict_unrestricted_security_group_ingress,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",L2-08,"8.9, 8.32","CM-3, CM-4, CM-6",Validated operational readiness,Guided-fix,false,false,true
+S15,EC2.19,C3,restrict_unrestricted_security_group_ingress,CAVR,Guided-fix,Vendor dependency needs coordination: vendor_remote_access_required.,CAVR-04,"5.19, 5.21, 8.32","SR-3, CM-4",Control-specific supplier constraints,Guided-fix,false,true,false
+S16,EC2.19,C4,restrict_unrestricted_security_group_ingress,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement,Alert-only,false,false,true
+S16,EC2.19,C4,restrict_unrestricted_security_group_ingress,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",L2-08,"8.9, 8.32","CM-3, CM-4, CM-6",Validated operational readiness,Alert-only,false,false,true
+S16,EC2.19,C4,restrict_unrestricted_security_group_ingress,CAVR,Alert-only,The proposed configuration is not vendor-supported; no validated alternative exists.,CAVR-03,"5.20, 5.22","CM-6, SR-3",Supplier-supported configuration,Alert-only,false,true,false
+S17,EC2.19,C5,restrict_unrestricted_security_group_ingress,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement,Alert-only,false,false,true
+S17,EC2.19,C5,restrict_unrestricted_security_group_ingress,L2,Alert-only,Business criticality is missing or unrecognised.,L2-03,,RA-3,Business criticality information,Alert-only,false,true,false
+S17,EC2.19,C5,restrict_unrestricted_security_group_ingress,CAVR,Alert-only,Business criticality is missing or unrecognised.,L2-03,,RA-3,Business criticality information,Alert-only,false,true,false
+S18,EC2.19,C6,restrict_unrestricted_security_group_ingress,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement,Guided-fix,false,false,true
+S18,EC2.19,C6,restrict_unrestricted_security_group_ingress,L2,Guided-fix,Change preparation needed: change_approved.,L2-06,"8.32, 5.30","CM-3, CM-4, CP-10",Change preparation and recovery,Guided-fix,false,true,false
+S18,EC2.19,C6,restrict_unrestricted_security_group_ingress,CAVR,Guided-fix,Primary action is not approved; plan vendor-approved alternative: prepare_vpn_or_bastion_access_before_removing_public_ssh_rule. This is a compensating action and does not necessarily clear the original AWS control.,CAVR-02,"5.20, 5.22, 8.32","RA-7, CM-3, SR-3",Alternative risk treatment review,Guided-fix,false,true,false
+S19,EC2.3,C1,migrate_to_encrypted_ebs_volume,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,L1-04,8.32,CM-3,Controlled manual intervention,Guided-fix,false,true,false
+S19,EC2.3,C1,migrate_to_encrypted_ebs_volume,L2,Guided-fix,Human participation is required: manual_cutover_required.,L2-07,8.32,CM-3,Human intervention requirements,Guided-fix,false,true,false
+S19,EC2.3,C1,migrate_to_encrypted_ebs_volume,CAVR,Guided-fix,COTS constraints checked. Human participation is required: manual_cutover_required.,CAVR-08,"5.19, 5.21, 5.22, 8.32","SR-3, CM-3, CM-4",COTS-aware remediation validation,Guided-fix,false,true,false
+S20,EC2.3,C2,migrate_to_encrypted_ebs_volume,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,L1-04,8.32,CM-3,Controlled manual intervention,Guided-fix,false,true,false
+S20,EC2.3,C2,migrate_to_encrypted_ebs_volume,L2,Guided-fix,Human participation is required: manual_cutover_required.,L2-07,8.32,CM-3,Human intervention requirements,Guided-fix,false,true,false
+S20,EC2.3,C2,migrate_to_encrypted_ebs_volume,CAVR,Guided-fix,COTS constraints checked. Human participation is required: manual_cutover_required.,CAVR-08,"5.19, 5.21, 5.22, 8.32","SR-3, CM-3, CM-4",COTS-aware remediation validation,Guided-fix,false,true,false
+S21,EC2.3,C3,migrate_to_encrypted_ebs_volume,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,L1-04,8.32,CM-3,Controlled manual intervention,Guided-fix,false,true,false
+S21,EC2.3,C3,migrate_to_encrypted_ebs_volume,L2,Guided-fix,Human participation is required: manual_cutover_required.,L2-07,8.32,CM-3,Human intervention requirements,Guided-fix,false,true,false
+S21,EC2.3,C3,migrate_to_encrypted_ebs_volume,CAVR,Guided-fix,Vendor dependency needs coordination: vendor_licence_bound_to_volume_identity.,CAVR-04,"5.19, 5.21, 8.32","SR-3, CM-4",Control-specific supplier constraints,Guided-fix,false,true,false
+S22,EC2.3,C4,migrate_to_encrypted_ebs_volume,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,L1-04,8.32,CM-3,Controlled manual intervention,Alert-only,false,false,false
+S22,EC2.3,C4,migrate_to_encrypted_ebs_volume,L2,Guided-fix,Human participation is required: manual_cutover_required.,L2-07,8.32,CM-3,Human intervention requirements,Alert-only,false,false,false
+S22,EC2.3,C4,migrate_to_encrypted_ebs_volume,CAVR,Alert-only,The proposed configuration is not vendor-supported; no validated alternative exists.,CAVR-03,"5.20, 5.22","CM-6, SR-3",Supplier-supported configuration,Alert-only,false,true,false
+S23,EC2.3,C5,migrate_to_encrypted_ebs_volume,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,L1-04,8.32,CM-3,Controlled manual intervention,Alert-only,false,false,false
+S23,EC2.3,C5,migrate_to_encrypted_ebs_volume,L2,Alert-only,Business criticality is missing or unrecognised.,L2-03,,RA-3,Business criticality information,Alert-only,false,true,false
+S23,EC2.3,C5,migrate_to_encrypted_ebs_volume,CAVR,Alert-only,Business criticality is missing or unrecognised.,L2-03,,RA-3,Business criticality information,Alert-only,false,true,false
+S24,EC2.3,C6,migrate_to_encrypted_ebs_volume,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,L1-04,8.32,CM-3,Controlled manual intervention,Guided-fix,false,true,false
+S24,EC2.3,C6,migrate_to_encrypted_ebs_volume,L2,Guided-fix,Change preparation needed: change_approved.,L2-06,"8.32, 5.30","CM-3, CM-4, CP-10",Change preparation and recovery,Guided-fix,false,true,false
+S24,EC2.3,C6,migrate_to_encrypted_ebs_volume,CAVR,Guided-fix,Primary action is not approved; plan vendor-approved alternative: use_encrypted_snapshot_and_replacement_volume_with_planned_cutover. This is a compensating action and does not necessarily clear the original AWS control.,CAVR-02,"5.20, 5.22, 8.32","RA-7, CM-3, SR-3",Alternative risk treatment review,Guided-fix,false,true,false
+S25,IAM.5,C1,enable_iam_user_mfa,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,L1-04,8.32,CM-3,Controlled manual intervention,Guided-fix,false,true,false
+S25,IAM.5,C1,enable_iam_user_mfa,L2,Guided-fix,Human participation is required: user_enrolment_required.,L2-07,8.32,CM-3,Human intervention requirements,Guided-fix,false,true,false
+S25,IAM.5,C1,enable_iam_user_mfa,CAVR,Guided-fix,COTS constraints checked. Human participation is required: user_enrolment_required.,CAVR-08,"5.19, 5.21, 5.22, 8.32","SR-3, CM-3, CM-4",COTS-aware remediation validation,Guided-fix,false,true,false
+S26,IAM.5,C2,enable_iam_user_mfa,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,L1-04,8.32,CM-3,Controlled manual intervention,Guided-fix,false,true,false
+S26,IAM.5,C2,enable_iam_user_mfa,L2,Guided-fix,Human participation is required: user_enrolment_required.,L2-07,8.32,CM-3,Human intervention requirements,Guided-fix,false,true,false
+S26,IAM.5,C2,enable_iam_user_mfa,CAVR,Guided-fix,COTS constraints checked. Human participation is required: user_enrolment_required.,CAVR-08,"5.19, 5.21, 5.22, 8.32","SR-3, CM-3, CM-4",COTS-aware remediation validation,Guided-fix,false,true,false
+S27,IAM.5,C3,enable_iam_user_mfa,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,L1-04,8.32,CM-3,Controlled manual intervention,Guided-fix,false,true,false
+S27,IAM.5,C3,enable_iam_user_mfa,L2,Guided-fix,Human participation is required: user_enrolment_required.,L2-07,8.32,CM-3,Human intervention requirements,Guided-fix,false,true,false
+S27,IAM.5,C3,enable_iam_user_mfa,CAVR,Guided-fix,Vendor dependency needs coordination: vendor_manages_iam_user.,CAVR-04,"5.19, 5.21, 8.32","SR-3, CM-4",Control-specific supplier constraints,Guided-fix,false,true,false
+S28,IAM.5,C4,enable_iam_user_mfa,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,L1-04,8.32,CM-3,Controlled manual intervention,Alert-only,false,false,false
+S28,IAM.5,C4,enable_iam_user_mfa,L2,Guided-fix,Human participation is required: user_enrolment_required.,L2-07,8.32,CM-3,Human intervention requirements,Alert-only,false,false,false
+S28,IAM.5,C4,enable_iam_user_mfa,CAVR,Alert-only,The proposed configuration is not vendor-supported; no validated alternative exists.,CAVR-03,"5.20, 5.22","CM-6, SR-3",Supplier-supported configuration,Alert-only,false,true,false
+S29,IAM.5,C5,enable_iam_user_mfa,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,L1-04,8.32,CM-3,Controlled manual intervention,Alert-only,false,false,false
+S29,IAM.5,C5,enable_iam_user_mfa,L2,Alert-only,Business criticality is missing or unrecognised.,L2-03,,RA-3,Business criticality information,Alert-only,false,true,false
+S29,IAM.5,C5,enable_iam_user_mfa,CAVR,Alert-only,Business criticality is missing or unrecognised.,L2-03,,RA-3,Business criticality information,Alert-only,false,true,false
+S30,IAM.5,C6,enable_iam_user_mfa,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,L1-04,8.32,CM-3,Controlled manual intervention,Guided-fix,false,true,false
+S30,IAM.5,C6,enable_iam_user_mfa,L2,Guided-fix,Change preparation needed: change_approved.,L2-06,"8.32, 5.30","CM-3, CM-4, CP-10",Change preparation and recovery,Guided-fix,false,true,false
+S30,IAM.5,C6,enable_iam_user_mfa,CAVR,Guided-fix,Primary action is not approved; plan vendor-approved alternative: replace_console_sign_in_with_approved_federated_mfa_and_remove_unneeded_console_access. This is a compensating action and does not necessarily clear the original AWS control.,CAVR-02,"5.20, 5.22, 8.32","RA-7, CM-3, SR-3",Alternative risk treatment review,Guided-fix,false,true,false
+S31,RDS.2,C1,disable_rds_public_access,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement,Auto-fix,true,true,false
+S31,RDS.2,C1,disable_rds_public_access,L2,Auto-fix,"Generic readiness confirmed for testing / low criticality: approvals, dependencies, recovery and technical prerequisites.",L2-08,"8.9, 8.32","CM-3, CM-4, CM-6",Validated operational readiness,Auto-fix,true,true,false
+S31,RDS.2,C1,disable_rds_public_access,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for testing / low criticality: approvals, dependencies, recovery and technical prerequisites.",CAVR-08,"5.19, 5.21, 5.22, 8.32","SR-3, CM-3, CM-4",COTS-aware remediation validation,Auto-fix,true,true,false
+S32,RDS.2,C2,disable_rds_public_access,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement,Auto-fix,true,true,false
+S32,RDS.2,C2,disable_rds_public_access,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",L2-08,"8.9, 8.32","CM-3, CM-4, CM-6",Validated operational readiness,Auto-fix,true,true,false
+S32,RDS.2,C2,disable_rds_public_access,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",CAVR-08,"5.19, 5.21, 5.22, 8.32","SR-3, CM-3, CM-4",COTS-aware remediation validation,Auto-fix,true,true,false
+S33,RDS.2,C3,disable_rds_public_access,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement,Guided-fix,false,false,true
+S33,RDS.2,C3,disable_rds_public_access,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",L2-08,"8.9, 8.32","CM-3, CM-4, CM-6",Validated operational readiness,Guided-fix,false,false,true
+S33,RDS.2,C3,disable_rds_public_access,CAVR,Guided-fix,Vendor dependency needs coordination: vendor_requires_public_database_endpoint.,CAVR-04,"5.19, 5.21, 8.32","SR-3, CM-4",Control-specific supplier constraints,Guided-fix,false,true,false
+S34,RDS.2,C4,disable_rds_public_access,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement,Alert-only,false,false,true
+S34,RDS.2,C4,disable_rds_public_access,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",L2-08,"8.9, 8.32","CM-3, CM-4, CM-6",Validated operational readiness,Alert-only,false,false,true
+S34,RDS.2,C4,disable_rds_public_access,CAVR,Alert-only,The proposed configuration is not vendor-supported; no validated alternative exists.,CAVR-03,"5.20, 5.22","CM-6, SR-3",Supplier-supported configuration,Alert-only,false,true,false
+S35,RDS.2,C5,disable_rds_public_access,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement,Alert-only,false,false,true
+S35,RDS.2,C5,disable_rds_public_access,L2,Alert-only,Business criticality is missing or unrecognised.,L2-03,,RA-3,Business criticality information,Alert-only,false,true,false
+S35,RDS.2,C5,disable_rds_public_access,CAVR,Alert-only,Business criticality is missing or unrecognised.,L2-03,,RA-3,Business criticality information,Alert-only,false,true,false
+S36,RDS.2,C6,disable_rds_public_access,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement,Guided-fix,false,false,true
+S36,RDS.2,C6,disable_rds_public_access,L2,Guided-fix,Change preparation needed: change_approved.,L2-06,"8.32, 5.30","CM-3, CM-4, CP-10",Change preparation and recovery,Guided-fix,false,true,false
+S36,RDS.2,C6,disable_rds_public_access,CAVR,Guided-fix,Primary action is not approved; plan vendor-approved alternative: restrict_ingress_to_approved_sources_while_private_database_connectivity_is_prepared. This is a compensating action and does not necessarily clear the original AWS control.,CAVR-02,"5.20, 5.22, 8.32","RA-7, CM-3, SR-3",Alternative risk treatment review,Guided-fix,false,true,false

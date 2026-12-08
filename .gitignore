@@ -1,2 +1,5 @@
-_pycache_/
-findings/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.env

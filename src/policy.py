@@ -1,3 +1,5 @@
+from standards_mapping import get_rule_reference
+
 # A proposed action is researcher-defined from the AWS recommendation.
 # Security Hub's remediation text is guidance, NOT an executable action.
 ACTIONS = {
@@ -52,7 +54,15 @@ MANUAL_REQUIREMENTS = {
 DECISIONS = ("Auto-fix", "Guided-fix", "Alert-only")
 
 
-def result(decision: str, reason: str) -> dict:
-    if decision not in DECISIONS:
-        raise ValueError(f"Unknown decision: {decision}")
-    return {"decision": decision, "reason": reason}
+def result(decision, reason, rule_id=None):
+
+    reference = get_rule_reference(rule_id)
+
+    return {
+        "decision": decision,
+        "reason": reason,
+        "rule_id": rule_id or "",
+        "iso_reference": ", ".join(reference["iso"]),
+        "nist_reference": ", ".join(reference["nist"]),
+        "security_principle": reference["principle"]
+    }

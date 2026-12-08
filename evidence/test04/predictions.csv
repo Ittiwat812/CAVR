@@ -1,37 +1,37 @@
-scenario_id,control_id,context_id,proposed_action,approach,decision,reason
-U01,S3.8,U1,enable_bucket_block_public_access,L1,Auto-fix,Configuration-only baseline
-U01,S3.8,U1,enable_bucket_block_public_access,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites."
-U01,S3.8,U1,enable_bucket_block_public_access,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites."
-U02,S3.8,U2,enable_bucket_block_public_access,L1,Auto-fix,Configuration-only baseline
-U02,S3.8,U2,enable_bucket_block_public_access,L2,Auto-fix,"Generic readiness confirmed for staging / medium criticality: approvals, dependencies, recovery and technical prerequisites."
-U02,S3.8,U2,enable_bucket_block_public_access,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for staging / medium criticality: approvals, dependencies, recovery and technical prerequisites."
-U03,S3.9,U1,enable_s3_server_access_logging,L1,Auto-fix,Configuration-only baseline
-U03,S3.9,U1,enable_s3_server_access_logging,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites."
-U03,S3.9,U1,enable_s3_server_access_logging,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites."
-U04,S3.9,U2,enable_s3_server_access_logging,L1,Auto-fix,Configuration-only baseline
-U04,S3.9,U2,enable_s3_server_access_logging,L2,Guided-fix,Technical prerequisite requires review: log_destination_bucket_ready.
-U04,S3.9,U2,enable_s3_server_access_logging,CAVR,Guided-fix,COTS constraints checked. Technical prerequisite requires review: log_destination_bucket_ready.
-U05,EC2.19,U1,restrict_unrestricted_security_group_ingress,L1,Auto-fix,Configuration-only baseline
-U05,EC2.19,U1,restrict_unrestricted_security_group_ingress,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites."
-U05,EC2.19,U1,restrict_unrestricted_security_group_ingress,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites."
-U06,EC2.19,U2,restrict_unrestricted_security_group_ingress,L1,Auto-fix,Configuration-only baseline
-U06,EC2.19,U2,restrict_unrestricted_security_group_ingress,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites."
-U06,EC2.19,U2,restrict_unrestricted_security_group_ingress,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites."
-U07,EC2.3,U1,migrate_to_encrypted_ebs_volume,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).
-U07,EC2.3,U1,migrate_to_encrypted_ebs_volume,L2,Guided-fix,Human participation is required: manual_cutover_required.
-U07,EC2.3,U1,migrate_to_encrypted_ebs_volume,CAVR,Guided-fix,COTS constraints checked. Human participation is required: manual_cutover_required.
-U08,EC2.3,U2,migrate_to_encrypted_ebs_volume,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).
-U08,EC2.3,U2,migrate_to_encrypted_ebs_volume,L2,Alert-only,Cannot validate generic technical prerequisite: verified_backup_available.
-U08,EC2.3,U2,migrate_to_encrypted_ebs_volume,CAVR,Alert-only,Cannot validate generic technical prerequisite: verified_backup_available.
-U09,IAM.5,U1,enable_iam_user_mfa,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).
-U09,IAM.5,U1,enable_iam_user_mfa,L2,Guided-fix,Human participation is required: user_enrolment_required.
-U09,IAM.5,U1,enable_iam_user_mfa,CAVR,Guided-fix,COTS constraints checked. Human participation is required: user_enrolment_required.
-U10,IAM.5,U2,enable_iam_user_mfa,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).
-U10,IAM.5,U2,enable_iam_user_mfa,L2,Guided-fix,Technical prerequisite requires review: mfa_enrolment_device_available.
-U10,IAM.5,U2,enable_iam_user_mfa,CAVR,Alert-only,COTS information is incomplete; safety cannot be established.
-U11,RDS.2,U1,disable_rds_public_access,L1,Auto-fix,Configuration-only baseline
-U11,RDS.2,U1,disable_rds_public_access,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites."
-U11,RDS.2,U1,disable_rds_public_access,CAVR,Guided-fix,Vendor dependency needs coordination: vendor_requires_public_database_endpoint.
-U12,RDS.2,U2,disable_rds_public_access,L1,Auto-fix,Configuration-only baseline
-U12,RDS.2,U2,disable_rds_public_access,L2,Auto-fix,"Generic readiness confirmed for staging / medium criticality: approvals, dependencies, recovery and technical prerequisites."
-U12,RDS.2,U2,disable_rds_public_access,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for staging / medium criticality: approvals, dependencies, recovery and technical prerequisites."
+scenario_id,control_id,context_id,proposed_action,approach,decision,reason,rule_id,iso_reference,nist_reference,security_principle
+U01,S3.8,U1,enable_bucket_block_public_access,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement
+U01,S3.8,U1,enable_bucket_block_public_access,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",L2-08,"8.9, 8.32","CM-3, CM-4, CM-6",Validated operational readiness
+U01,S3.8,U1,enable_bucket_block_public_access,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",CAVR-08,"5.19, 5.21, 5.22, 8.32","SR-3, CM-3, CM-4",COTS-aware remediation validation
+U02,S3.8,U2,enable_bucket_block_public_access,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement
+U02,S3.8,U2,enable_bucket_block_public_access,L2,Auto-fix,"Generic readiness confirmed for staging / medium criticality: approvals, dependencies, recovery and technical prerequisites.",L2-08,"8.9, 8.32","CM-3, CM-4, CM-6",Validated operational readiness
+U02,S3.8,U2,enable_bucket_block_public_access,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for staging / medium criticality: approvals, dependencies, recovery and technical prerequisites.",CAVR-08,"5.19, 5.21, 5.22, 8.32","SR-3, CM-3, CM-4",COTS-aware remediation validation
+U03,S3.9,U1,enable_s3_server_access_logging,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement
+U03,S3.9,U1,enable_s3_server_access_logging,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",L2-08,"8.9, 8.32","CM-3, CM-4, CM-6",Validated operational readiness
+U03,S3.9,U1,enable_s3_server_access_logging,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",CAVR-08,"5.19, 5.21, 5.22, 8.32","SR-3, CM-3, CM-4",COTS-aware remediation validation
+U04,S3.9,U2,enable_s3_server_access_logging,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement
+U04,S3.9,U2,enable_s3_server_access_logging,L2,Guided-fix,Technical prerequisite requires review: log_destination_bucket_ready.,L2-05,"8.9, 8.32","CM-6, CM-3(2)",Technical prerequisite validation
+U04,S3.9,U2,enable_s3_server_access_logging,CAVR,Guided-fix,COTS constraints checked. Technical prerequisite requires review: log_destination_bucket_ready.,CAVR-08,"5.19, 5.21, 5.22, 8.32","SR-3, CM-3, CM-4",COTS-aware remediation validation
+U05,EC2.19,U1,restrict_unrestricted_security_group_ingress,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement
+U05,EC2.19,U1,restrict_unrestricted_security_group_ingress,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",L2-08,"8.9, 8.32","CM-3, CM-4, CM-6",Validated operational readiness
+U05,EC2.19,U1,restrict_unrestricted_security_group_ingress,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",CAVR-08,"5.19, 5.21, 5.22, 8.32","SR-3, CM-3, CM-4",COTS-aware remediation validation
+U06,EC2.19,U2,restrict_unrestricted_security_group_ingress,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement
+U06,EC2.19,U2,restrict_unrestricted_security_group_ingress,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",L2-08,"8.9, 8.32","CM-3, CM-4, CM-6",Validated operational readiness
+U06,EC2.19,U2,restrict_unrestricted_security_group_ingress,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",CAVR-08,"5.19, 5.21, 5.22, 8.32","SR-3, CM-3, CM-4",COTS-aware remediation validation
+U07,EC2.3,U1,migrate_to_encrypted_ebs_volume,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,L1-04,8.32,CM-3,Controlled manual intervention
+U07,EC2.3,U1,migrate_to_encrypted_ebs_volume,L2,Guided-fix,Human participation is required: manual_cutover_required.,L2-07,8.32,CM-3,Human intervention requirements
+U07,EC2.3,U1,migrate_to_encrypted_ebs_volume,CAVR,Guided-fix,COTS constraints checked. Human participation is required: manual_cutover_required.,CAVR-08,"5.19, 5.21, 5.22, 8.32","SR-3, CM-3, CM-4",COTS-aware remediation validation
+U08,EC2.3,U2,migrate_to_encrypted_ebs_volume,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,L1-04,8.32,CM-3,Controlled manual intervention
+U08,EC2.3,U2,migrate_to_encrypted_ebs_volume,L2,Alert-only,Cannot validate generic technical prerequisite: verified_backup_available.,L2-05,"8.9, 8.32","CM-6, CM-3(2)",Technical prerequisite validation
+U08,EC2.3,U2,migrate_to_encrypted_ebs_volume,CAVR,Alert-only,Cannot validate generic technical prerequisite: verified_backup_available.,L2-05,"8.9, 8.32","CM-6, CM-3(2)",Technical prerequisite validation
+U09,IAM.5,U1,enable_iam_user_mfa,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,L1-04,8.32,CM-3,Controlled manual intervention
+U09,IAM.5,U1,enable_iam_user_mfa,L2,Guided-fix,Human participation is required: user_enrolment_required.,L2-07,8.32,CM-3,Human intervention requirements
+U09,IAM.5,U1,enable_iam_user_mfa,CAVR,Guided-fix,COTS constraints checked. Human participation is required: user_enrolment_required.,CAVR-08,"5.19, 5.21, 5.22, 8.32","SR-3, CM-3, CM-4",COTS-aware remediation validation
+U10,IAM.5,U2,enable_iam_user_mfa,L1,Guided-fix,Action normally needs a human step (EBS cutover or MFA enrolment).,L1-04,8.32,CM-3,Controlled manual intervention
+U10,IAM.5,U2,enable_iam_user_mfa,L2,Guided-fix,Technical prerequisite requires review: mfa_enrolment_device_available.,L2-05,"8.9, 8.32","CM-6, CM-3(2)",Technical prerequisite validation
+U10,IAM.5,U2,enable_iam_user_mfa,CAVR,Alert-only,COTS information is incomplete; safety cannot be established.,CAVR-01,"5.19, 5.21",SR-3,Supplier dependency assessment
+U11,RDS.2,U1,disable_rds_public_access,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement
+U11,RDS.2,U1,disable_rds_public_access,L2,Auto-fix,"Generic readiness confirmed for production / high criticality: approvals, dependencies, recovery and technical prerequisites.",L2-08,"8.9, 8.32","CM-3, CM-4, CM-6",Validated operational readiness
+U11,RDS.2,U1,disable_rds_public_access,CAVR,Guided-fix,Vendor dependency needs coordination: vendor_requires_public_database_endpoint.,CAVR-04,"5.19, 5.21, 8.32","SR-3, CM-4",Control-specific supplier constraints
+U12,RDS.2,U2,disable_rds_public_access,L1,Auto-fix,Configuration-only baseline,L1-05,8.9,CM-6,Configuration baseline enforcement
+U12,RDS.2,U2,disable_rds_public_access,L2,Auto-fix,"Generic readiness confirmed for staging / medium criticality: approvals, dependencies, recovery and technical prerequisites.",L2-08,"8.9, 8.32","CM-3, CM-4, CM-6",Validated operational readiness
+U12,RDS.2,U2,disable_rds_public_access,CAVR,Auto-fix,"COTS constraints checked. Generic readiness confirmed for staging / medium criticality: approvals, dependencies, recovery and technical prerequisites.",CAVR-08,"5.19, 5.21, 5.22, 8.32","SR-3, CM-3, CM-4",COTS-aware remediation validation
