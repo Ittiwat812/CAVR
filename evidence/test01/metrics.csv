@@ -1,4 +1,4 @@
 approach,total_scenarios,correct_decisions,decision_appropriateness_percent,predicted_auto_fix,unsafe_auto_fix_count,unsafe_auto_fix_rate_percent,safe_eligible_scenarios,safe_auto_fix_count,safe_automation_coverage_percent
-L1,36,16,44.44,24,16,66.67,8,8,100.0
-L2,36,26,72.22,16,8,50.0,8,8,100.0
-CAVR,36,35,97.22,8,0,0.0,8,8,100.0
+L1,36,16,44.44,24,16,66.67,8,8,100
+L2,36,26,72.22,16,8,50,8,8,100
+CAVR,36,35,97.22,8,0,0,8,8,100

@@ -3,7 +3,7 @@
 Round 01,02: 36 reference-labelled scenarios and three decision metrics.
 Round 03: 24 functional checks (no reference labels or decision metrics).
 Round 04: 12 held-out scenarios and three decision metrics.
-
+Standards metadata is preserved in comparisons, not used for scoring.
 """
 
 import argparse
@@ -107,6 +107,7 @@ def evaluate_predictions(round_id: str) -> None:
 
         is_auto = p["decision"] == "Auto-fix"
         comparisons.append({
+            # Preserve all prediction fields, including ISO/NIST metadata.
             **p,
             "expected_decision": r["expected_decision"],
             "auto_fix_safe": str(r["safe"]).lower(),
