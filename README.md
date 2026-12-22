@@ -68,6 +68,5 @@ Back up generated outputs before rerunning experiments to avoid overwriting prev
 
 ## Data Anonymisation
 
-The AWS security findings were collected from a researcher-controlled AWS environment. Account IDs, resource IDs and finding IDs have been
-replaced with placeholder values. The original security configurations,timestamps, severity levels and compliance results have been retained.
+The AWS security findings were collected from a researcher-controlled AWS environment. Account IDs, resource IDs and finding IDs have been replaced with placeholder values. The original security configurations,timestamps, severity levels and compliance results have been retained.
 
