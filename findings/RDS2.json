@@ -1,9 +1,9 @@
 {
   "SchemaVersion": "2018-10-08",
-  "Id": "arn:aws:securityhub:eu-north-1:515048575293:security-control/RDS.2/finding/8698d03c-2172-435f-9dde-c2071ed037bd",
+  "Id": "arn:aws:securityhub:eu-north-1:123456789012:security-control/RDS.2/finding/00000000-0000-4000-8000-000000000002",
   "ProductArn": "arn:aws:securityhub:eu-north-1::product/aws/securityhub",
   "GeneratorId": "security-control/RDS.2",
-  "AwsAccountId": "515048575293",
+  "AwsAccountId": "123456789012",
   "CreatedAt": "2026-11-10T23:16:49.069Z",
   "UpdatedAt": "2026-11-10T23:16:49.069Z",
   "Title": "RDS DB Instances should prohibit public access, as determined by the PubliclyAccessible configuration",
@@ -11,44 +11,44 @@
   "Resources": [
     {
       "Type": "AwsRdsDbInstance",
-      "Id": "arn:aws:rds:eu-north-1:515048575293:db:database-1",
+      "Id": "arn:aws:rds:eu-north-1:123456789012:db:example-db-001",
       "Partition": "aws",
       "Region": "eu-north-1",
       "Provider": "AWS",
       "Owner": {
         "Account": {
-          "Id": "515048575293"
+          "Id": "123456789012"
         }
       },
       "Details": {
         "AwsRdsDbInstance": {
           "CACertificateIdentifier": "rds-ca-rsa2048-g1",
-          "DBInstanceIdentifier": "database-1",
+          "DBInstanceIdentifier": "example-db-001",
           "DBInstanceClass": "db.t4g.micro",
           "DbInstancePort": 0,
-          "DbiResourceId": "db-O35Z6YRZQVVUUMRSIUA733C3PM",
+          "DbiResourceId": "db-AAAAAAAAAAAAAAAAAAAAAAAAA2",
           "DeletionProtection": false,
           "Endpoint": {
-            "Address": "database-1.c7umikmomybw.eu-north-1.rds.amazonaws.com",
+            "Address": "example-db-001.example.invalid",
             "Port": 5432,
-            "HostedZoneId": "Z3MPDEQW7KHUGY"
+            "HostedZoneId": "Z0000000000001"
           },
           "Engine": "postgres",
           "EngineVersion": "18.3",
           "IAMDatabaseAuthenticationEnabled": false,
           "InstanceCreateTime": "2026-11-10T23:05:20.626Z",
-          "KmsKeyId": "arn:aws:kms:eu-north-1:515048575293:key/c784e03b-c228-4823-9488-ed9df0f4651c",
+          "KmsKeyId": "arn:aws:kms:eu-north-1:123456789012:key/00000000-0000-4000-8000-000000000101",
           "PubliclyAccessible": true,
           "StorageEncrypted": true,
           "VpcSecurityGroups": [
             {
-              "VpcSecurityGroupId": "sg-0647f7622bdf6da3c",
+              "VpcSecurityGroupId": "sg-00000000000000002",
               "Status": "active"
             }
           ],
           "MultiAz": false,
           "DbInstanceStatus": "available",
-          "MasterUsername": "postgres",
+          "MasterUsername": "exampleadmin",
           "AllocatedStorage": 20,
           "PreferredBackupWindow": "00:58-01:28",
           "BackupRetentionPeriod": 1,
@@ -60,27 +60,27 @@
           ],
           "AvailabilityZone": "eu-north-1a",
           "DbSubnetGroup": {
-            "DbSubnetGroupName": "default-vpc-07ba501bd1dc4580f",
+            "DbSubnetGroupName": "default-vpc-00000000000000001",
             "DbSubnetGroupDescription": "Created from the RDS Management Console",
-            "VpcId": "vpc-07ba501bd1dc4580f",
+            "VpcId": "vpc-00000000000000001",
             "SubnetGroupStatus": "Complete",
             "Subnets": [
               {
-                "SubnetIdentifier": "subnet-07b5de66fa9767a1c",
+                "SubnetIdentifier": "subnet-00000000000000001",
                 "SubnetAvailabilityZone": {
                   "Name": "eu-north-1c"
                 },
                 "SubnetStatus": "Active"
               },
               {
-                "SubnetIdentifier": "subnet-08bce8d6314797186",
+                "SubnetIdentifier": "subnet-00000000000000002",
                 "SubnetAvailabilityZone": {
                   "Name": "eu-north-1a"
                 },
                 "SubnetStatus": "Active"
               },
               {
-                "SubnetIdentifier": "subnet-04159497e88c75fd8",
+                "SubnetIdentifier": "subnet-00000000000000003",
                 "SubnetAvailabilityZone": {
                   "Name": "eu-north-1b"
                 },
@@ -102,7 +102,7 @@
           "CopyTagsToSnapshot": true,
           "MonitoringInterval": 0,
           "PerformanceInsightsEnabled": true,
-          "PerformanceInsightsKmsKeyId": "arn:aws:kms:eu-north-1:515048575293:key/c784e03b-c228-4823-9488-ed9df0f4651c",
+          "PerformanceInsightsKmsKeyId": "arn:aws:kms:eu-north-1:123456789012:key/00000000-0000-4000-8000-000000000101",
           "PerformanceInsightsRetentionPeriod": 7,
           "MaxAllocatedStorage": 1000
         }
@@ -129,12 +129,12 @@
     }
   },
   "ProductFields": {
-    "RelatedAWSResources:0/name": "securityhub-rds-instance-public-access-check-c8875585",
+    "RelatedAWSResources:0/name": "securityhub-rds-instance-public-access-check-00000004",
     "RelatedAWSResources:0/type": "AWS::Config::ConfigRule",
     "aws/securityhub/ProductName": "Security Hub",
     "aws/securityhub/CompanyName": "AWS",
-    "Resources:0/Id": "arn:aws:rds:eu-north-1:515048575293:db:database-1",
-    "aws/securityhub/FindingId": "arn:aws:securityhub:eu-north-1::product/aws/securityhub/arn:aws:securityhub:eu-north-1:515048575293:security-control/RDS.2/finding/8698d03c-2172-435f-9dde-c2071ed037bd"
+    "Resources:0/Id": "arn:aws:rds:eu-north-1:123456789012:db:example-db-001",
+    "aws/securityhub/FindingId": "arn:aws:securityhub:eu-north-1::product/aws/securityhub/arn:aws:securityhub:eu-north-1:123456789012:security-control/RDS.2/finding/00000000-0000-4000-8000-000000000002"
   },
   "Compliance": {
     "Status": "FAILED",

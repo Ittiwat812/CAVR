@@ -61,8 +61,13 @@ Back up generated outputs before rerunning experiments to avoid overwriting prev
 - Safe automation coverage
 
 ## Notes
-
 - Reference decisions are separate from prediction generation.
 - ISO/IEC 27002 and NIST SP 800-53 mappings support decision traceability.
 - AI-assisted assessment provides supplementary evidence, not independent expert validation.
 - Results are based on controlled scenarios and do not establish real-world remediation safety.
+
+## Data Anonymisation
+
+The AWS security findings were collected from a researcher-controlled AWS environment. Account IDs, resource IDs and finding IDs have been
+replaced with placeholder values. The original security configurations,timestamps, severity levels and compliance results have been retained.
+
