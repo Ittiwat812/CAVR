@@ -70,3 +70,12 @@ Back up generated outputs before rerunning experiments to avoid overwriting prev
 
 The AWS security findings were collected from a researcher-controlled AWS environment. Account IDs, resource IDs and finding IDs have been replaced with placeholder values. The original security configurations,timestamps, severity levels and compliance results have been retained.
 
+## Notes
+
+- Reference decisions are separate from prediction generation.
+- `O-decision.csv` contains the original reference decisions.
+- `decision.csv` contains the revised reference decisions for Tests 01 and 02.
+- `test05_expected_decisions.csv` contains the reference decisions for 144 evaluation questions.
+- ISO/IEC 27002 and NIST SP 800-53 support decision traceability.
+- AI-assisted assessment provides supplementary evidence and does not replace independent expert validation.
+- Results are based on controlled scenarios and do not establish real-world remediation safety.
