@@ -73,7 +73,7 @@ The AWS security findings were collected from a researcher-controlled AWS enviro
 ## Notes
 
 - Reference decisions are separate from prediction generation.
-- `O-decision.csv` contains the original reference decisions.
+- `O-decision.csv` contains the draft reference decisions all created by AI.
 - `decision.csv` contains the revised reference decisions for Tests 01 and 02.
 - `test05_expected_decisions.csv` contains the reference decisions for 144 evaluation questions.
 - ISO/IEC 27002 and NIST SP 800-53 support decision traceability.
